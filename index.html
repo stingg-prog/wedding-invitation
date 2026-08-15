@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arjun &amp; Anjali | Luxury Wedding Invitation</title>
+  <meta name="description" content="Join Arjun &amp; Anjali as they begin their beautiful journey together on 25 December 2026 at Grand Palace, Kochi.">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Arjun &amp; Anjali | Wedding Invitation">
+  <meta property="og:description" content="We joyfully invite you to celebrate our special day with us on 25 December 2026.">
+  <meta property="og:image" content="assets/images/hero_couple.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Floating Petals Canvas Overlay -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification"></div>
+
+  <!-- Audio Background Player -->
+  <audio id="bg-music" loop preload="none">
+    <!-- Web Audio synth fallback handles audio if audio file is not present -->
+    <source src="assets/audio/wedding_music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Music Widget -->
+  <div id="music-widget" class="music-widget" title="Toggle Wedding Music">
+    <button class="music-icon-btn">
+      <i class="fa-solid fa-music"></i>
+    </button>
+    <span id="music-label" class="music-label">Play Music</span>
+  </div>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="javascript:void(0)" 
+     onclick="openWhatsApp(event)" 
+     class="whatsapp-float" 
+     aria-label="Contact on WhatsApp"
+     title="Contact on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ==========================================================================
+     1. PRELOADER
+     ========================================================================== -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-heart">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h1 class="preloader-names">ARJUN &amp; ANJALI</h1>
+      <p class="preloader-subtext">Our Wedding Invitation</p>
+      <div class="preloader-bar-bg">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     2. NAVIGATION BAR
+     ========================================================================== -->
+  <nav id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo">
+        ARJUN <span>&amp;</span> ANJALI
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#story" class="nav-link">Our Story</a></li>
+        <li><a href="#events" class="nav-link">Events</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#rsvp" class="nav-link">RSVP</a></li>
+        <li><a href="#venue" class="nav-link">Venue</a></li>
+        <li><a href="#wishes" class="nav-link">Wishes</a></li>
+        <li><a href="#rsvp" class="nav-cta">RSVP <i class="fa-solid fa-heart"></i></a></li>
+      </ul>
+
+      <div id="hamburger" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-nav" class="mobile-nav">
+    <ul class="mobile-menu">
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#story" class="mobile-link">Our Story</a></li>
+      <li><a href="#events" class="mobile-link">Events</a></li>
+      <li><a href="#gallery" class="mobile-link">Gallery</a></li>
+      <li><a href="#rsvp" class="mobile-link">RSVP</a></li>
+      <li><a href="#venue" class="mobile-link">Venue</a></li>
+      <li><a href="#wishes" class="mobile-link">Wishes</a></li>
+    </ul>
+  </div>
+
+  <!-- ==========================================================================
+     3. HERO SECTION
+     ========================================================================== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="hero-subtext">TOGETHER WITH THEIR FAMILIES</p>
+          <h1 class="hero-title">
+            ARJUN <span class="ampersand">&amp;</span> ANJALI
+          </h1>
+          <p class="hero-tag">WE ARE GETTING MARRIED</p>
+          <p class="hero-message">
+            "Together with their families, Arjun &amp; Anjali joyfully invite you to celebrate the beginning of their beautiful journey together."
+          </p>
+
+          <div class="hero-details-card">
+            <div class="hero-detail-item">
+              <div class="hero-detail-icon"><i class="fa-regular fa-calendar"></i></div>
+              <div class="hero-detail-text">
+                <h4>Date</h4>
+                <p>25 DEC 2026</p>
+              </div>
+            </div>
+            <div class="hero-detail-item">
+              <div class="hero-detail-icon"><i class="fa-regular fa-clock"></i></div>
+              <div class="hero-detail-text">
+                <h4>Time</h4>
+                <p>10:30 AM</p>
+              </div>
+            </div>
+            <div class="hero-detail-item">
+              <div class="hero-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="hero-detail-text">
+                <h4>Venue</h4>
+                <p>KOCHI, KERALA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#events" class="btn-primary">
+              VIEW INVITATION <i class="fa-solid fa-heart"></i>
+            </a>
+            <a href="#rsvp" class="btn-outline">
+              RSVP NOW
+            </a>
+          </div>
+
+          <div class="hero-quick-utils">
+            <button onclick="addToCalendar()" class="quick-btn">
+              <i class="fa-regular fa-calendar-plus"></i> Add to Calendar
+            </button>
+            <button onclick="shareInvitation()" class="quick-btn">
+              <i class="fa-solid fa-share-nodes"></i> Share Invitation
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-img-wrapper">
+          <div class="hero-img-frame">
+            <img src="assets/images/hero_couple.jpg" alt="Arjun and Anjali Wedding Couple">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     4. LIVE COUNTDOWN SECTION
+     ========================================================================== -->
+  <section class="countdown-section">
+    <div class="container">
+      <div class="countdown-header">
+        <span class="section-tagline">Save The Date</span>
+        <h2 class="countdown-title">COUNTDOWN TO OUR BIG DAY</h2>
+      </div>
+
+      <div id="countdown-container" class="countdown-grid">
+        <div class="countdown-item">
+          <span id="days" class="countdown-number">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item">
+          <span id="hours" class="countdown-number">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <span id="minutes" class="countdown-number">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item">
+          <span id="seconds" class="countdown-number">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     5. OUR STORY SECTION
+     ========================================================================== -->
+  <section id="story" class="story-section">
+    <div class="container">
+      <span class="section-tagline">Love Story</span>
+      <h2 class="section-title">OUR STORY</h2>
+      <p class="section-desc">Every love story is beautiful, but ours is our absolute favorite.</p>
+
+      <div class="story-grid">
+        <div class="story-img-box">
+          <img src="assets/images/story_couple.jpg" alt="Arjun and Anjali Story Portrait">
+          <div class="story-img-badge">
+            <p>Two Hearts, One Journey</p>
+          </div>
+        </div>
+
+        <div class="story-content">
+          <h3>How We Found Forever</h3>
+          <p>
+            From quiet glances to endless late-night conversations, our paths crossed in the most magical way. Through every season of life, our love has grown stronger, deeper, and infinitely richer.
+          </p>
+          <p>
+            Now, surrounded by the blessing of our beloved families, we are ready to step into a lifetime of happiness, shared dreams, and endless laughter.
+          </p>
+          <a href="#events" class="btn-primary">
+            READ OUR STORY <i class="fa-solid fa-heart"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline -->
+      <h3 class="timeline-title">THE MILESTONES OF OUR LOVE</h3>
+      <div class="timeline">
+        <div id="timeline-progress" class="timeline-progress"></div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-num">01 — HOW WE MET</span>
+            <div class="timeline-date">20 JUNE 2021</div>
+            <h4>A Simple Hello</h4>
+            <p>"It all started with a simple hello and a smile that lit up the room."</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-num">02 — OUR FIRST DATE</span>
+            <div class="timeline-date">20 JULY 2021</div>
+            <h4>Coffee &amp; Conversations</h4>
+            <p>"Coffee, conversations and unlimited laughter that lasted for hours."</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-num">03 — THE PROPOSAL</span>
+            <div class="timeline-date">15 AUGUST 2024</div>
+            <h4>The Golden Proposal</h4>
+            <p>"A magical sunset moment we will cherish and hold in our hearts forever."</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-num">04 — THE BEGINNING OF FOREVER</span>
+            <div class="timeline-date">25 DECEMBER 2026</div>
+            <h4>We Said YES</h4>
+            <p>"We said YES to a lifetime of love, laughter, and endless adventure."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     6. WEDDING EVENTS SECTION
+     ========================================================================== -->
+  <section id="events" class="events-section">
+    <div class="container">
+      <span class="section-tagline">Join The Celebrations</span>
+      <h2 class="section-title">WEDDING EVENTS</h2>
+      <p class="section-desc">We invite you to grace each special event with your presence and blessings.</p>
+
+      <div class="events-grid">
+        <!-- Event 1 -->
+        <div class="event-card">
+          <div class="event-icon"><i class="fa-solid fa-ring"></i></div>
+          <h3 class="event-title">ENGAGEMENT</h3>
+          <div class="event-date">20 DECEMBER 2026</div>
+          <div class="event-time"><i class="fa-regular fa-clock"></i> 06:00 PM</div>
+          <div class="event-venue">Grand Palace, Kochi</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
+             target="_blank" 
+             class="event-btn">
+            <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
+          </a>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="event-card">
+          <div class="event-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+          <h3 class="event-title">WEDDING CEREMONY</h3>
+          <div class="event-date">25 DECEMBER 2026</div>
+          <div class="event-time"><i class="fa-regular fa-clock"></i> 10:30 AM</div>
+          <div class="event-venue">Grand Palace, Kochi</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
+             target="_blank" 
+             class="event-btn">
+            <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
+          </a>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="event-card">
+          <div class="event-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+          <h3 class="event-title">RECEPTION</h3>
+          <div class="event-date">25 DECEMBER 2026</div>
+          <div class="event-time"><i class="fa-regular fa-clock"></i> 07:00 PM</div>
+          <div class="event-venue">Grand Palace, Kochi</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
+             target="_blank" 
+             class="event-btn">
+            <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     7. PHOTO GALLERY & LIGHTBOX
+     ========================================================================== -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <span class="section-tagline">Captured Moments</span>
+      <h2 class="section-title">PHOTO GALLERY</h2>
+      <p class="section-desc">A glimpse into our happiest memories and pre-wedding celebrations.</p>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="prewedding">PRE-WEDDING</button>
+        <button class="filter-btn" data-filter="engagement">ENGAGEMENT</button>
+        <button class="filter-btn" data-filter="family">FAMILY</button>
+        <button class="filter-btn" data-filter="memories">MEMORIES</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Viewer Modal -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close Lightbox"><i class="fa-solid fa-xmark"></i></button>
+    <button id="lightbox-prev" class="lightbox-prev" aria-label="Previous Image"><i class="fa-solid fa-chevron-left"></i></button>
+    <button id="lightbox-next" class="lightbox-next" aria-label="Next Image"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div class="lightbox-img-wrapper">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Gallery Preview">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     8. RSVP SECTION
+     ========================================================================== -->
+  <section id="rsvp" class="rsvp-section">
+    <div class="container">
+      <div class="rsvp-grid">
+        <div class="rsvp-card-visual">
+          <div class="rsvp-visual-content">
+            <span class="section-tagline" style="color: var(--gold-accent);">Are You Attending?</span>
+            <h3>WILL YOU JOIN US?</h3>
+            <p>Your presence on our special day would mean the world to us. Please let us know if you can celebrate with us.</p>
+            <div class="rsvp-deadline">KINDLY RESPOND BY 5 DECEMBER 2026</div>
+          </div>
+        </div>
+
+        <div class="rsvp-form-container">
+          <form id="rsvp-form">
+            <div class="form-group">
+              <label for="rsvp-name" class="form-label">Full Name *</label>
+              <input type="text" id="rsvp-name" class="form-input" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div>
+                <label for="rsvp-phone" class="form-label">Phone Number *</label>
+                <input type="tel" id="rsvp-phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+              <div>
+                <label for="rsvp-email" class="form-label">Email Address</label>
+                <input type="email" id="rsvp-email" class="form-input" placeholder="name@example.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-guests" class="form-label">Number of Guests</label>
+              <select id="rsvp-guests" class="form-select">
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5+">5+ Family Members</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Will You Attend? *</label>
+              <div class="attendance-options">
+                <div class="radio-card">
+                  <input type="radio" id="attending-yes" name="attendance" value="Yes" checked>
+                  <label for="attending-yes" class="radio-label">YES, I'LL BE THERE ❤️</label>
+                </div>
+                <div class="radio-card">
+                  <input type="radio" id="attending-no" name="attendance" value="No">
+                  <label for="attending-no" class="radio-label">SORRY, CAN'T ATTEND</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-message" class="form-label">Personal Note / Message</label>
+              <textarea id="rsvp-message" class="form-textarea" rows="3" placeholder="Leave a sweet note for the couple..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+              SUBMIT RSVP <i class="fa-solid fa-heart"></i>
+            </button>
+          </form>
+
+          <div id="rsvp-success" class="rsvp-success">
+            <div class="rsvp-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Thank You, <span id="rsvp-user-name">Guest</span>!</h3>
+            <p>We have received your response. We can't wait to celebrate our special day with you! ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     9. VENUE SECTION
+     ========================================================================== -->
+  <section id="venue" class="venue-section">
+    <div class="container">
+      <span class="section-tagline">Location</span>
+      <h2 class="section-title">OUR VENUE</h2>
+      <p class="section-desc">Grand Palace — Marine Drive, Kochi, Kerala</p>
+
+      <div class="venue-card">
+        <div class="venue-info">
+          <h3 class="venue-name">Grand Palace</h3>
+          <p class="venue-address">Grand Palace, Marine Drive, Kochi, Kerala 682031</p>
+          <p class="venue-desc">
+            Nestled on the serene waterfront of Marine Drive, Grand Palace offers regal architecture, lush tropical gardens, and spectacular sunset views over the backwaters.
+          </p>
+          <div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi+Kerala" 
+               target="_blank" 
+               class="btn-primary">
+              GET DIRECTIONS <i class="fa-solid fa-heart"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="venue-map-container">
+          <img src="assets/images/venue.jpg" alt="Grand Palace Kochi Venue">
+          <div class="venue-map-overlay">
+            <div class="venue-pin">
+              <i class="fa-solid fa-location-dot"></i>
+              <p>Grand Palace, Kochi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     10. WEDDING WISHES SECTION
+     ========================================================================== -->
+  <section id="wishes" class="wishes-section">
+    <div class="container">
+      <span class="section-tagline">Warm Messages</span>
+      <h2 class="section-title">WEDDING WISHES</h2>
+      <p class="section-desc">Sweet words and blessings from our near and dear ones.</p>
+
+      <div id="wishes-grid" class="wishes-grid">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="wishes-action">
+        <button id="leave-wish-btn" class="btn-primary">
+          LEAVE A WISH <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Leave a Wish -->
+  <div id="wishes-modal" class="modal">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--primary-burgundy); text-align: center; margin-bottom: 20px;">
+        Leave Your Blessing ❤️
+      </h3>
+
+      <form id="wish-form">
+        <div class="form-group">
+          <label for="wish-name" class="form-label">Your Name *</label>
+          <input type="text" id="wish-name" class="form-input" placeholder="e.g. Priya &amp; Rahul" required>
+        </div>
+
+        <div class="form-group">
+          <label for="wish-message" class="form-label">Your Wish / Blessing *</label>
+          <textarea id="wish-message" class="form-textarea" rows="4" placeholder="Write your heartfelt wish here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          POST WISH <i class="fa-solid fa-heart"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     11. FOOTER
+     ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>ARJUN &amp; ANJALI</h2>
+          <p>"We can't wait to celebrate our special day with you."</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="javascript:void(0)" onclick="openWhatsApp(event)" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#rsvp">RSVP</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="addToCalendar()">Add to Calendar</a></li>
+            <li><a href="javascript:void(0)" onclick="shareInvitation()">Share Invitation</a></li>
+            <li><a href="#venue">Venue Details</a></li>
+            <li><a href="#wishes">Wishes Wall</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 8px;">
+            <i class="fa-solid fa-phone" style="color: var(--gold-accent); margin-right: 8px;"></i> <span id="footer-phone">+91 XXXXX XXXXX</span>
+          </p>
+          <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem;">
+            <i class="fa-solid fa-location-dot" style="color: var(--gold-accent); margin-right: 8px;"></i> Kochi, Kerala, India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Arjun &amp; Anjali. All Rights Reserved.</p>
+        <a href="#home" class="back-to-top" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger Animation Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Main JavaScript File -->
+  <script src="js/script.js"></script>
+</body>
+</html>
