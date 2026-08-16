@@ -2314,7 +2314,7 @@ a {
   }
   .venue-card {
     grid-template-columns: 1fr;
-    overflow: visible;
+    overflow: hidden;
     place-items: center;
   }
   .venue-info {
@@ -2333,21 +2333,25 @@ a {
     text-align: center;
   }
   .venue-info .btn-primary {
-    width: 100%;
+    width: fit-content;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
+    margin-left: auto;
+    margin-right: auto;
   }
   .venue-map-container {
-    min-height: 300px;
     width: 100%;
+    min-height: 0;
     display: flex;
+    align-items: flex-start;
     justify-content: center;
   }
   .venue-map-container img {
     display: block;
     width: 100%;
+    height: auto;
     margin: 0 auto;
   }
   .venue-map-overlay {
