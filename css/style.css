@@ -1765,8 +1765,17 @@ a {
   .hamburger { display: flex; }
 
   .navbar { padding: 15px 0; }
-  .nav-container { padding: 0 20px; }
-  .nav-logo { font-size: 1.2rem; }
+  .nav-container { 
+    padding: 0 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo { 
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
   /* ===== HERO SECTION ===== */
   .hero { 
@@ -1783,13 +1792,18 @@ a {
   .hero-content {
     width: 100%;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .hero-subtext {
     text-align: center;
+    margin: 0 auto;
   }
   .hero-title {
     font-size: 2.5rem;
     text-align: center;
+    margin: 0 auto;
   }
   .hero-title .ampersand {
     font-size: 2.8rem;
@@ -1797,57 +1811,92 @@ a {
   }
   .hero-tag {
     text-align: center;
+    margin: 0 auto;
   }
   .hero-message { 
     margin: 0 auto 20px auto;
     text-align: center;
+    width: 100%;
   }
   .hero-details-card { 
     justify-content: center;
     flex-direction: column;
     width: 100%;
     margin-inline: auto;
+    align-items: center;
   }
   .hero-detail-item {
     width: 100%;
     justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-detail-text {
+    text-align: center;
+  }
+  .hero-detail-text h4 {
+    text-align: center;
+  }
+  .hero-detail-text p {
+    text-align: center;
   }
   .hero-actions { 
     justify-content: center;
     flex-direction: column;
     width: 100%;
+    align-items: center;
   }
   .hero-actions .btn-primary,
   .hero-actions .btn-outline {
     width: 100%;
     text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .hero-quick-utils { 
     justify-content: center;
     flex-direction: column;
     width: 100%;
+    align-items: center;
   }
   .hero-quick-utils .quick-btn {
     width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .hero-img-wrapper {
     width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .hero-img-frame {
     width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .hero-img-frame img {
     width: 100%;
     max-width: 100%;
+    display: block;
+    margin: 0 auto;
   }
 
   /* ===== COUNTDOWN SECTION ===== */
   .countdown-section {
     padding: 60px 0;
+    text-align: center;
   }
   .countdown-header {
     text-align: center;
     margin-bottom: 35px;
+  }
+  .section-tagline {
+    text-align: center;
+    display: block;
   }
   .countdown-title {
     font-size: 1.8rem;
@@ -1859,52 +1908,89 @@ a {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
+    place-items: center;
   }
   .countdown-item { 
     min-width: auto;
     padding: 12px 8px;
     width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
-  .countdown-number { font-size: 1.8rem; }
-  .countdown-label { font-size: 0.75rem; }
+  .countdown-number { 
+    font-size: 1.8rem;
+    display: block;
+    text-align: center;
+  }
+  .countdown-label { 
+    font-size: 0.75rem;
+    display: block;
+    text-align: center;
+  }
 
   /* ===== STORY SECTION ===== */
   .story-section {
     padding: 80px 0;
+    text-align: center;
   }
   .section-title {
     text-align: center;
     font-size: 2rem;
+    display: block;
   }
   .section-desc {
     text-align: center;
+    display: block;
+    margin: 0 auto;
   }
   .story-grid { 
     grid-template-columns: 1fr; 
     text-align: center;
     gap: 30px;
+    place-items: center;
   }
   .story-img-box {
     width: 100%;
     max-width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .story-img-box img {
     width: 100%;
+    display: block;
+    margin: 0 auto;
+  }
+  .story-img-badge {
+    text-align: center;
+  }
+  .story-img-badge p {
+    text-align: center;
   }
   .story-content {
     text-align: center;
+    width: 100%;
   }
   .story-content h3 {
     font-size: 1.6rem;
+    text-align: center;
   }
   .story-content p {
     text-align: center;
+  }
+  .story-content a {
+    display: block;
+    text-align: center;
+    margin: 0 auto;
   }
 
   /* ===== TIMELINE ===== */
   .timeline-title {
     font-size: 1.6rem;
     text-align: center;
+    display: block;
   }
   .timeline {
     max-width: 100%;
@@ -1931,32 +2017,49 @@ a {
   }
   .timeline-card {
     padding: 20px 25px;
+    text-align: center;
   }
   .timeline-num {
     font-size: 0.75rem;
+    text-align: center;
+    display: block;
+  }
+  .timeline-date {
+    text-align: center;
+    display: block;
   }
   .timeline-card h4 {
     font-size: 1.1rem;
+    text-align: center;
+  }
+  .timeline-card p {
+    text-align: center;
   }
 
   /* ===== EVENTS SECTION ===== */
   .events-section {
     padding: 80px 0;
+    text-align: center;
   }
   .events-grid { 
     grid-template-columns: 1fr;
     gap: 20px;
+    place-items: center;
   }
   .event-card {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .event-icon {
+    display: flex;
     justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
+    align-items: center;
+    width: 100%;
   }
   .event-title {
     text-align: center;
@@ -1971,14 +2074,18 @@ a {
     text-align: center;
   }
   .event-btn {
-    display: block;
+    display: flex;
     justify-content: center;
+    align-items: center;
     width: 100%;
+    text-align: center;
+    margin: 0 auto;
   }
 
   /* ===== GALLERY SECTION ===== */
   .gallery-section {
     padding: 80px 0;
+    text-align: center;
   }
   .gallery-filters {
     justify-content: center;
@@ -1986,46 +2093,73 @@ a {
     margin-bottom: 30px;
     flex-wrap: wrap;
     width: 100%;
+    display: flex;
+    place-items: center;
   }
   .filter-btn {
     padding: 8px 16px;
     font-size: 0.8rem;
     white-space: nowrap;
+    text-align: center;
   }
   .gallery-grid {
     grid-template-columns: 1fr;
     gap: 15px;
     width: 100%;
+    place-items: center;
   }
   .gallery-item {
     height: 280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .gallery-item img {
+    display: block;
     width: 100%;
   }
 
   /* ===== RSVP SECTION ===== */
   .rsvp-section {
     padding: 60px 0;
+    text-align: center;
   }
   .rsvp-grid { 
     grid-template-columns: 1fr;
     gap: 30px;
+    place-items: center;
   }
   .rsvp-card-visual {
     text-align: center;
+    width: 100%;
   }
   .rsvp-visual-content {
     padding: 30px 20px;
+    text-align: center;
   }
   .rsvp-visual-content h3 {
     font-size: 1.8rem;
+    text-align: center;
+  }
+  .rsvp-visual-content p {
+    text-align: center;
+  }
+  .rsvp-deadline {
+    text-align: center;
   }
   .rsvp-form-container {
     padding: 30px 20px;
     width: 100%;
+    max-width: 400px;
     margin-inline: auto;
+    text-align: center;
   }
   .form-group {
     margin-bottom: 18px;
+    text-align: center;
+  }
+  .form-label {
+    text-align: center;
+    display: block;
   }
   .form-group-grid {
     grid-template-columns: 1fr;
@@ -2036,37 +2170,67 @@ a {
   .form-textarea {
     width: 100%;
     box-sizing: border-box;
+    text-align: center;
   }
   .attendance-options {
     flex-direction: column;
     gap: 12px;
+    display: flex;
+    align-items: stretch;
   }
   .radio-card {
     flex: 1;
+    width: 100%;
   }
   .radio-label {
     padding: 10px;
     font-size: 0.8rem;
+    text-align: center;
+    display: block;
   }
   .btn-submit-full {
     width: 100%;
     margin-top: 10px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .rsvp-success {
+    text-align: center;
+  }
+  .rsvp-success-icon {
+    text-align: center;
+    display: block;
+  }
+  .rsvp-success h3 {
+    text-align: center;
+  }
+  .rsvp-success p {
+    text-align: center;
   }
 
   /* ===== VENUE SECTION ===== */
   .venue-section {
     padding: 80px 0;
+    text-align: center;
   }
   .venue-card {
     grid-template-columns: 1fr;
     overflow: visible;
+    place-items: center;
   }
   .venue-info {
     padding: 30px 20px;
     text-align: center;
+    width: 100%;
   }
   .venue-name {
     font-size: 1.8rem;
+    text-align: center;
+  }
+  .venue-address {
+    text-align: center;
   }
   .venue-desc {
     text-align: center;
@@ -2075,10 +2239,24 @@ a {
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
+    text-align: center;
   }
   .venue-map-container {
     min-height: 300px;
     width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .venue-map-container img {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .venue-map-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .venue-pin {
     text-align: center;
@@ -2087,17 +2265,22 @@ a {
   /* ===== WISHES SECTION ===== */
   .wishes-section {
     padding: 80px 0;
+    text-align: center;
   }
   .wishes-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+    place-items: center;
   }
   .wish-card {
     padding: 25px;
     text-align: center;
+    width: 100%;
   }
   .wish-card::before {
     font-size: 2.5rem;
+    text-align: center;
+    display: block;
   }
   .wish-text {
     text-align: center;
@@ -2107,63 +2290,115 @@ a {
   }
   .wishes-action {
     text-align: center;
+    width: 100%;
   }
   .wishes-action .btn-primary {
-    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     max-width: 300px;
+    margin: 0 auto;
   }
 
   /* ===== MODAL ===== */
+  .modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .modal-content {
     width: 90%;
     max-width: 95%;
     padding: 30px;
+    text-align: center;
   }
   .modal-title {
     font-size: 1.5rem;
+    text-align: center;
   }
-  .form-group {
-    margin-bottom: 15px;
+  #wish-form .form-group {
+    text-align: center;
+  }
+  #wish-form .form-label {
+    text-align: center;
+    display: block;
+  }
+  #wish-form .form-input,
+  #wish-form .form-textarea {
+    text-align: center;
+  }
+  #wish-form .btn-submit-full {
+    text-align: center;
+    justify-content: center;
   }
 
   /* ===== FOOTER ===== */
   .footer {
     padding: 60px 0 20px 0;
+    text-align: center;
   }
   .footer-grid { 
     grid-template-columns: 1fr;
     gap: 30px;
     text-align: center;
+    place-items: center;
   }
   .footer-brand {
     text-align: center;
+    width: 100%;
   }
   .footer-brand h2 {
     font-size: 1.6rem;
+    text-align: center;
+  }
+  .footer-brand p {
+    text-align: center;
   }
   .footer-title {
     font-size: 1rem;
+    text-align: center;
   }
   .footer-links {
     text-align: center;
+    width: 100%;
+  }
+  .footer-links li {
+    text-align: center;
+  }
+  .footer-links a {
+    text-align: center;
+    display: block;
   }
   .social-icons { 
     justify-content: center;
     gap: 15px;
+    display: flex;
+    width: 100%;
   }
   .social-icon {
     display: inline-flex;
+    justify-content: center;
+    align-items: center;
   }
   .footer-contact-line {
     text-align: center;
+    display: block;
   }
   .footer-bottom { 
     flex-direction: column; 
     gap: 15px; 
     text-align: center;
+    place-items: center;
+  }
+  .footer-bottom p {
+    text-align: center;
   }
   .back-to-top {
     margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   /* ===== FLOATING ELEMENTS ===== */
@@ -2182,19 +2417,55 @@ a {
     width: 50px;
     height: 50px;
     font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   /* ===== MOBILE MENU ===== */
   .mobile-nav {
     width: 100%;
     max-width: 100%;
+    text-align: center;
   }
   .mobile-menu {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .mobile-link {
     display: block;
     text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar .nav-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .navbar .nav-logo {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .navbar .hamburger {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
   }
 }
 
