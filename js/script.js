@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRSVPForm();
   initWishesModal();
   initContactInfo();
+  initSmoothScroll();
   initGSAPAnimations();
 });
 
@@ -53,22 +54,7 @@ function initPreloader() {
       clearInterval(interval);
       setTimeout(() => {
         preloader.classList.add("fade-out");
-        // Trigger initial hero animations after preloader leaves
-        if (typeof gsap !== 'undefined') {
-          gsap.from(".hero-content > *", {
-            y: 40,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.15,
-            ease: "power3.out"
-          });
-          gsap.from(".hero-img-frame", {
-            scale: 0.9,
-            opacity: 0,
-            duration: 1.2,
-            ease: "power2.out"
-          });
-        }
+        // Hero entrance is handled by initSectionTransitions()
       }, 400);
     }
   }, 120);
@@ -642,7 +628,7 @@ function showToast(msg) {
 }
 
 /* ==========================================================================
-   10. GSAP SCROLLTRIGGER ANIMATIONS & CINEMATIC SECTION REVEALS
+   10. GSAP SCROLLTRIGGER ANIMATIONS & CINEMATIC MOTION SYSTEM
    ========================================================================== */
 function initGSAPAnimations() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
@@ -668,8 +654,8 @@ function initGSAPAnimations() {
     gsap.from(el, {
       y: 35,
       opacity: 0,
-      duration: 0.7,
-      ease: "power2.out",
+      duration: 0.8,
+      ease: "power3.out",
       scrollTrigger: {
         trigger: el,
         start: "top 88%",
@@ -678,8 +664,9 @@ function initGSAPAnimations() {
     });
   });
 
-  // Initialize Non-Blocking Section Transitions
+  // Initialize Non-Blocking Cinematic Section Reveals & Parallax
   initSectionTransitions();
+  initMouseParallax();
 }
 
 function initSectionTransitions() {
@@ -688,27 +675,33 @@ function initSectionTransitions() {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.innerWidth <= 768;
 
-  // 1. HERO REVEALS
+  // 1. HERO REVEAL (Triggered after preloader or on load)
   const heroContent = document.querySelector(".hero-content");
   const heroImgFrame = document.querySelector(".hero-img-frame");
 
   if (heroContent && !prefersReducedMotion) {
-    gsap.from(heroContent.children, {
-      y: isMobile ? 20 : 35,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "power2.out"
-    });
+    const heroSubtext = heroContent.querySelector(".hero-subtext");
+    const heroTitle = heroContent.querySelector(".hero-title");
+    const heroTag = heroContent.querySelector(".hero-tag");
+    const heroMessage = heroContent.querySelector(".hero-message");
+    const heroDetails = heroContent.querySelectorAll(".hero-detail-item");
+    const heroActions = heroContent.querySelector(".hero-actions");
+
+    const heroTl = gsap.timeline({ delay: 0.2 });
+
+    if (heroSubtext) heroTl.from(heroSubtext, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
+    if (heroTitle) heroTl.from(heroTitle, { y: 30, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.15);
+    if (heroTag) heroTl.from(heroTag, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+    if (heroMessage) heroTl.from(heroMessage, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.4);
+    if (heroDetails.length) heroTl.from(heroDetails, { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, 0.5);
+    if (heroActions) heroTl.from(heroActions, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.75);
   }
 
   if (heroImgFrame && !prefersReducedMotion) {
-    gsap.from(heroImgFrame, {
-      scale: 0.95,
-      opacity: 0,
-      duration: 1,
-      ease: "power2.out"
-    });
+    gsap.fromTo(heroImgFrame,
+      { scale: 1.05, opacity: 0 },
+      { scale: 1.0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
+    );
   }
 
   // 2. COUNTDOWN REVEAL
@@ -724,8 +717,8 @@ function initSectionTransitions() {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.7,
-        ease: "power2.out",
+        duration: 0.8,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: ".countdown-section",
           start: "top 88%",
@@ -738,12 +731,13 @@ function initSectionTransitions() {
   // 3. OUR STORY REVEAL
   const storyImgBox = document.querySelector(".story-img-box");
   const storyContent = document.querySelector(".story-content");
+  const timelineCards = document.querySelectorAll(".timeline-card");
 
   if (storyImgBox) {
     gsap.fromTo(storyImgBox,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.97 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".story-section",
           start: "top 85%",
@@ -757,7 +751,7 @@ function initSectionTransitions() {
     gsap.fromTo(storyContent,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35) },
       {
-        opacity: 1, y: 0, duration: 0.7, ease: "power2.out", delay: 0.1,
+        opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.15,
         scrollTrigger: {
           trigger: ".story-section",
           start: "top 85%",
@@ -767,17 +761,57 @@ function initSectionTransitions() {
     );
   }
 
-  // 4. EVENTS REVEAL
+  if (timelineCards.length > 0 && !prefersReducedMotion) {
+    timelineCards.forEach(card => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 30, scale: 0.97 },
+        {
+          opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+    });
+  }
+
+  // 4. WEDDING EVENTS REVEAL (Left, Center, Right Entry)
   const eventCards = document.querySelectorAll(".event-card");
-  if (eventCards.length > 0) {
-    gsap.fromTo(eventCards,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.97 },
+  if (eventCards.length >= 3 && !prefersReducedMotion) {
+    // Left card
+    gsap.fromTo(eventCards[0],
+      { opacity: 0, x: isMobile ? 0 : -30, y: isMobile ? 20 : 0 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power2.out",
-        stagger: isMobile ? 0.08 : 0.12,
+        opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".events-section",
-          start: "top 85%",
+          start: "top 82%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+    // Center card
+    gsap.fromTo(eventCards[1],
+      { opacity: 0, scale: 0.95, y: 25 },
+      {
+        opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.1,
+        scrollTrigger: {
+          trigger: ".events-section",
+          start: "top 82%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+    // Right card
+    gsap.fromTo(eventCards[2],
+      { opacity: 0, x: isMobile ? 0 : 30, y: isMobile ? 20 : 0 },
+      {
+        opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out", delay: 0.2,
+        scrollTrigger: {
+          trigger: ".events-section",
+          start: "top 82%",
           toggleActions: "play none none reverse"
         }
       }
@@ -790,7 +824,7 @@ function initSectionTransitions() {
     gsap.fromTo(galleryGrid,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".gallery-section",
           start: "top 85%",
@@ -808,7 +842,7 @@ function initSectionTransitions() {
     gsap.fromTo(rsvpVisual,
       { opacity: 0, x: prefersReducedMotion ? 0 : (isMobile ? -15 : -30) },
       {
-        opacity: 1, x: 0, duration: 0.7, ease: "power2.out",
+        opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".rsvp-section",
           start: "top 85%",
@@ -822,7 +856,7 @@ function initSectionTransitions() {
     gsap.fromTo(rsvpFormContainer,
       { opacity: 0, x: prefersReducedMotion ? 0 : (isMobile ? 15 : 30) },
       {
-        opacity: 1, x: 0, duration: 0.7, ease: "power2.out", delay: 0.1,
+        opacity: 1, x: 0, duration: 0.8, ease: "power3.out", delay: 0.15,
         scrollTrigger: {
           trigger: ".rsvp-section",
           start: "top 85%",
@@ -830,6 +864,18 @@ function initSectionTransitions() {
         }
       }
     );
+
+    const formGroups = rsvpFormContainer.querySelectorAll(".form-group");
+    if (formGroups.length && !prefersReducedMotion) {
+      gsap.from(formGroups, {
+        opacity: 0, y: 15, duration: 0.5, stagger: 0.06, ease: "power2.out", delay: 0.25,
+        scrollTrigger: {
+          trigger: rsvpFormContainer,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
   }
 
   // 7. VENUE REVEAL
@@ -838,7 +884,7 @@ function initSectionTransitions() {
     gsap.fromTo(venueCard,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".venue-section",
           start: "top 85%",
@@ -854,7 +900,7 @@ function initSectionTransitions() {
     gsap.fromTo(wishesGrid,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: ".wishes-section",
           start: "top 85%",
@@ -870,7 +916,7 @@ function initSectionTransitions() {
     gsap.fromTo(footer,
       { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 15 : 25) },
       {
-        opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
+        opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: {
           trigger: footer,
           start: "top 95%",
@@ -878,5 +924,62 @@ function initSectionTransitions() {
         }
       }
     );
+  }
+}
+
+/* Mouse Parallax for Desktop Hero (Subtle 5-8px Max Movement) */
+function initMouseParallax() {
+  if (window.innerWidth <= 1024) return;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) return;
+
+  const hero = document.querySelector(".hero");
+  const heroImgFrame = document.querySelector(".hero-img-frame");
+  if (!hero || !heroImgFrame) return;
+
+  hero.addEventListener("mousemove", (e) => {
+    const { clientX, clientY } = e;
+    const moveX = (clientX - window.innerWidth / 2) * 0.012; // ~6px max
+    const moveY = (clientY - window.innerHeight / 2) * 0.012; // ~6px max
+    gsap.to(heroImgFrame, {
+      x: moveX,
+      y: moveY,
+      duration: 0.8,
+      ease: "power2.out"
+    });
+  });
+}
+
+/* Lenis Silk-Smooth Momentum Scroll (Synchronized with GSAP) */
+let lenisInstance = null;
+
+function initSmoothScroll() {
+  if (typeof Lenis === 'undefined') return;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) return;
+
+  lenisInstance = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    wheelMultiplier: 1.0,
+    smoothTouch: false, // Keep mobile touch 100% native
+    touchMultiplier: 2.0,
+  });
+
+  function raf(time) {
+    lenisInstance.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  if (typeof ScrollTrigger !== 'undefined') {
+    lenisInstance.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenisInstance.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
   }
 }

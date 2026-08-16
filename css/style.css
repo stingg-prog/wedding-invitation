@@ -132,7 +132,7 @@ a {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   pointer-events: none;
   z-index: 99;
@@ -1539,6 +1539,47 @@ a {
   pointer-events: auto;
 }
 
+/* New CSS Classes for HTML Refactoring */
+
+/* Form Group Grid Layout */
+.form-group-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* RSVP Section Tagline */
+.tagline-rsvp {
+  color: var(--gold-accent) !important;
+}
+
+/* Full Width Submit Button */
+.btn-submit-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Modal Title */
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--primary-burgundy);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Footer Contact Line */
+.footer-contact-line {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.footer-contact-line i {
+  color: var(--gold-accent);
+  margin-right: 8px;
+}
+
 .modal-content {
   background: var(--bg-card);
   width: 90%;
@@ -1706,33 +1747,632 @@ a {
 }
 
 @media (max-width: 768px) {
+  /* ===== CONTAINER & GLOBAL ===== */
+  .container {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* ===== NAVIGATION ===== */
   .nav-menu { display: none; }
   .hamburger { display: flex; }
 
-  .hero { padding-top: 100px; text-align: center; }
-  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-  .hero-message { margin: 0 auto 25px auto; }
-  .hero-details-card { justify-content: center; }
-  .hero-actions { justify-content: center; }
-  .hero-quick-utils { justify-content: center; }
+  .navbar { padding: 15px 0; }
+  .nav-container { padding: 0 20px; }
+  .nav-logo { font-size: 1.2rem; }
 
-  .story-grid { grid-template-columns: 1fr; text-align: center; }
+  /* ===== HERO SECTION ===== */
+  .hero { 
+    padding-top: 100px; 
+    text-align: center; 
+    padding-bottom: 60px;
+  }
+  .hero-grid { 
+    grid-template-columns: 1fr; 
+    gap: 30px; 
+    width: 100%;
+    margin-inline: auto;
+  }
+  .hero-content {
+    width: 100%;
+    text-align: center;
+  }
+  .hero-subtext {
+    text-align: center;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+  .hero-title .ampersand {
+    font-size: 2.8rem;
+    margin: 0 6px;
+  }
+  .hero-tag {
+    text-align: center;
+  }
+  .hero-message { 
+    margin: 0 auto 20px auto;
+    text-align: center;
+  }
+  .hero-details-card { 
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .hero-detail-item {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-actions { 
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+  .hero-quick-utils { 
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-quick-utils .quick-btn {
+    width: 100%;
+  }
+  .hero-img-wrapper {
+    width: 100%;
+  }
+  .hero-img-frame {
+    width: 100%;
+  }
+  .hero-img-frame img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* ===== COUNTDOWN SECTION ===== */
+  .countdown-section {
+    padding: 60px 0;
+  }
+  .countdown-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  .countdown-title {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .countdown-grid { 
+    gap: 15px;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .countdown-item { 
+    min-width: auto;
+    padding: 12px 8px;
+    width: 100%;
+  }
+  .countdown-number { font-size: 1.8rem; }
+  .countdown-label { font-size: 0.75rem; }
+
+  /* ===== STORY SECTION ===== */
+  .story-section {
+    padding: 80px 0;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+  }
+  .section-desc {
+    text-align: center;
+  }
+  .story-grid { 
+    grid-template-columns: 1fr; 
+    text-align: center;
+    gap: 30px;
+  }
+  .story-img-box {
+    width: 100%;
+    max-width: 100%;
+  }
+  .story-img-box img {
+    width: 100%;
+  }
+  .story-content {
+    text-align: center;
+  }
+  .story-content h3 {
+    font-size: 1.6rem;
+  }
+  .story-content p {
+    text-align: center;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  .timeline {
+    max-width: 100%;
+    padding: 20px 0;
+    margin: 0 auto;
+  }
   .timeline::before,
   .timeline-progress { left: 20px; }
-  .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; }
-  .timeline-item:nth-child(even) { left: 0; margin-left: 0; padding-left: 50px; }
+  .timeline-item { 
+    width: 100%; 
+    padding-left: 50px; 
+    padding-right: 0; 
+    margin-bottom: 40px;
+  }
+  .timeline-item:nth-child(even) { 
+    left: 0; 
+    margin-left: 0; 
+    padding-left: 50px; 
+  }
   .timeline-dot,
-  .timeline-item:nth-child(even) .timeline-dot { left: 10px; right: auto; }
+  .timeline-item:nth-child(even) .timeline-dot { 
+    left: 10px; 
+    right: auto; 
+  }
+  .timeline-card {
+    padding: 20px 25px;
+  }
+  .timeline-num {
+    font-size: 0.75rem;
+  }
+  .timeline-card h4 {
+    font-size: 1.1rem;
+  }
 
-  .events-grid { grid-template-columns: 1fr; }
-  .rsvp-grid { grid-template-columns: 1fr; }
-  .venue-card { grid-template-columns: 1fr; }
+  /* ===== EVENTS SECTION ===== */
+  .events-section {
+    padding: 80px 0;
+  }
+  .events-grid { 
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .event-card {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .event-icon {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .event-title {
+    text-align: center;
+  }
+  .event-date {
+    text-align: center;
+  }
+  .event-time {
+    text-align: center;
+  }
+  .event-venue {
+    text-align: center;
+  }
+  .event-btn {
+    display: block;
+    justify-content: center;
+    width: 100%;
+  }
 
-  .countdown-grid { gap: 15px; }
-  .countdown-item { min-width: 80px; padding: 15px 10px; }
-  .countdown-number { font-size: 2.2rem; }
+  /* ===== GALLERY SECTION ===== */
+  .gallery-section {
+    padding: 80px 0;
+  }
+  .gallery-filters {
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    width: 100%;
+  }
+  .gallery-item {
+    height: 280px;
+    width: 100%;
+  }
 
-  .footer-grid { grid-template-columns: 1fr; text-align: center; }
-  .social-icons { justify-content: center; }
-  .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+  /* ===== RSVP SECTION ===== */
+  .rsvp-section {
+    padding: 60px 0;
+  }
+  .rsvp-grid { 
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .rsvp-card-visual {
+    text-align: center;
+  }
+  .rsvp-visual-content {
+    padding: 30px 20px;
+  }
+  .rsvp-visual-content h3 {
+    font-size: 1.8rem;
+  }
+  .rsvp-form-container {
+    padding: 30px 20px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-group-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .attendance-options {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .radio-card {
+    flex: 1;
+  }
+  .radio-label {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+  .btn-submit-full {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* ===== VENUE SECTION ===== */
+  .venue-section {
+    padding: 80px 0;
+  }
+  .venue-card {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .venue-info {
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .venue-name {
+    font-size: 1.8rem;
+  }
+  .venue-desc {
+    text-align: center;
+  }
+  .venue-info .btn-primary {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .venue-map-container {
+    min-height: 300px;
+    width: 100%;
+  }
+  .venue-pin {
+    text-align: center;
+  }
+
+  /* ===== WISHES SECTION ===== */
+  .wishes-section {
+    padding: 80px 0;
+  }
+  .wishes-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .wish-card {
+    padding: 25px;
+    text-align: center;
+  }
+  .wish-card::before {
+    font-size: 2.5rem;
+  }
+  .wish-text {
+    text-align: center;
+  }
+  .wish-author {
+    text-align: center;
+  }
+  .wishes-action {
+    text-align: center;
+  }
+  .wishes-action .btn-primary {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-content {
+    width: 90%;
+    max-width: 95%;
+    padding: 30px;
+  }
+  .modal-title {
+    font-size: 1.5rem;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 60px 0 20px 0;
+  }
+  .footer-grid { 
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+  .footer-brand {
+    text-align: center;
+  }
+  .footer-brand h2 {
+    font-size: 1.6rem;
+  }
+  .footer-title {
+    font-size: 1rem;
+  }
+  .footer-links {
+    text-align: center;
+  }
+  .social-icons { 
+    justify-content: center;
+    gap: 15px;
+  }
+  .social-icon {
+    display: inline-flex;
+  }
+  .footer-contact-line {
+    text-align: center;
+  }
+  .footer-bottom { 
+    flex-direction: column; 
+    gap: 15px; 
+    text-align: center;
+  }
+  .back-to-top {
+    margin-top: 10px;
+  }
+
+  /* ===== FLOATING ELEMENTS ===== */
+  .music-widget {
+    bottom: 20px;
+    left: 20px;
+    padding: 8px 12px;
+  }
+  .music-label {
+    font-size: 0.75rem;
+  }
+  
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-nav {
+    width: 100%;
+    max-width: 100%;
+  }
+  .mobile-menu {
+    text-align: center;
+  }
+  .mobile-link {
+    display: block;
+    text-align: center;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES (320px - 375px) ===== */
+@media (max-width: 430px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-title .ampersand {
+    font-size: 2.2rem;
+    margin: 0 4px;
+  }
+  .hero-subtext {
+    font-size: 0.85rem;
+  }
+  .hero-message {
+    font-size: 0.95rem;
+  }
+  .hero-details-card {
+    padding: 15px 12px;
+    gap: 12px;
+  }
+  .hero-detail-item {
+    gap: 10px;
+  }
+  .hero-detail-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 0.85rem;
+  }
+  .hero-detail-text p {
+    font-size: 0.85rem;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+  .hero-quick-utils .quick-btn {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .section-desc {
+    font-size: 0.95rem;
+  }
+
+  .countdown-item {
+    min-width: 70px;
+  }
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+  .countdown-label {
+    font-size: 0.65rem;
+  }
+
+  .timeline-card {
+    padding: 16px 18px;
+  }
+  .timeline-card h4 {
+    font-size: 1rem;
+  }
+  .timeline-card p {
+    font-size: 0.9rem;
+  }
+
+  .event-card {
+    padding: 20px;
+  }
+  .event-title {
+    font-size: 1.4rem;
+  }
+
+  .gallery-filters {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+
+  .rsvp-form-container {
+    padding: 24px 16px;
+  }
+  .form-label {
+    font-size: 0.8rem;
+  }
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .venue-info {
+    padding: 24px 16px;
+  }
+  .venue-name {
+    font-size: 1.6rem;
+  }
+
+  .wish-card {
+    padding: 20px;
+  }
+  .wish-card::before {
+    font-size: 2rem;
+  }
+
+  .modal-content {
+    padding: 24px;
+  }
+  .modal-title {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand h2 {
+    font-size: 1.4rem;
+  }
+  .footer-title {
+    font-size: 0.95rem;
+  }
+  .footer-links {
+    font-size: 0.9rem;
+  }
+
+  .music-widget {
+    bottom: 15px;
+    left: 15px;
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+  
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+}
+
+/* ===== SMALL DEVICES (430px - 576px) ===== */
+@media (max-width: 576px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .event-card {
+    padding: 24px;
+  }
+
+  .rsvp-form-container {
+    padding: 32px 20px;
+  }
+
+  .wish-card {
+    padding: 22px;
+  }
 }

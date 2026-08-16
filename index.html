@@ -12,6 +12,10 @@
   <meta property="og:image" content="assets/images/hero_couple.jpg">
   <meta property="og:type" content="website">
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="shortcut icon" href="assets/images/favicon.svg">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -34,7 +38,7 @@
 
   <!-- Floating Music Widget -->
   <div id="music-widget" class="music-widget" title="Toggle Wedding Music">
-    <button class="music-icon-btn">
+    <button class="music-icon-btn" title="Toggle Wedding Music">
       <i class="fa-solid fa-music"></i>
     </button>
     <span id="music-label" class="music-label">Play Music</span>
@@ -167,7 +171,12 @@
 
         <div class="hero-img-wrapper">
           <div class="hero-img-frame">
-            <img src="assets/images/hero_couple.jpg" alt="Arjun and Anjali Wedding Couple">
+            <img src="assets/images/hero_couple.jpg" 
+                 alt="Arjun and Anjali Wedding Couple" 
+                 loading="eager" 
+                 decoding="async" 
+                 width="800" 
+                 height="600">
           </div>
         </div>
       </div>
@@ -216,7 +225,7 @@
 
       <div class="story-grid">
         <div class="story-img-box">
-          <img src="assets/images/story_couple.jpg" alt="Arjun and Anjali Story Portrait">
+          <img src="assets/images/story_couple.jpg" alt="Arjun and Anjali Story Portrait" loading="lazy" decoding="async" width="800" height="600">
           <div class="story-img-badge">
             <p>Two Hearts, One Journey</p>
           </div>
@@ -303,6 +312,7 @@
           <div class="event-venue">Grand Palace, Kochi</div>
           <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
              target="_blank" 
+             rel="noopener noreferrer"
              class="event-btn">
             <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
           </a>
@@ -317,6 +327,7 @@
           <div class="event-venue">Grand Palace, Kochi</div>
           <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
              target="_blank" 
+             rel="noopener noreferrer"
              class="event-btn">
             <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
           </a>
@@ -331,6 +342,7 @@
           <div class="event-venue">Grand Palace, Kochi</div>
           <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi" 
              target="_blank" 
+             rel="noopener noreferrer"
              class="event-btn">
             <i class="fa-solid fa-location-dot"></i> VIEW LOCATION
           </a>
@@ -382,7 +394,7 @@
       <div class="rsvp-grid">
         <div class="rsvp-card-visual">
           <div class="rsvp-visual-content">
-            <span class="section-tagline" style="color: var(--gold-accent);">Are You Attending?</span>
+            <span class="section-tagline tagline-rsvp">Are You Attending?</span>
             <h3>WILL YOU JOIN US?</h3>
             <p>Your presence on our special day would mean the world to us. Please let us know if you can celebrate with us.</p>
             <div class="rsvp-deadline">KINDLY RESPOND BY 5 DECEMBER 2026</div>
@@ -396,7 +408,7 @@
               <input type="text" id="rsvp-name" class="form-input" placeholder="Enter your full name" required>
             </div>
 
-            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group form-group-grid">
               <div>
                 <label for="rsvp-phone" class="form-label">Phone Number *</label>
                 <input type="tel" id="rsvp-phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
@@ -437,7 +449,7 @@
               <textarea id="rsvp-message" class="form-textarea" rows="3" placeholder="Leave a sweet note for the couple..."></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+            <button type="submit" class="btn-primary btn-submit-full">
               SUBMIT RSVP <i class="fa-solid fa-heart"></i>
             </button>
           </form>
@@ -471,6 +483,7 @@
           <div>
             <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Marine+Drive+Kochi+Kerala" 
                target="_blank" 
+               rel="noopener noreferrer"
                class="btn-primary">
               GET DIRECTIONS <i class="fa-solid fa-heart"></i>
             </a>
@@ -478,7 +491,7 @@
         </div>
 
         <div class="venue-map-container">
-          <img src="assets/images/venue.jpg" alt="Grand Palace Kochi Venue">
+          <img src="assets/images/venue.jpg" alt="Grand Palace Kochi Venue" loading="lazy" decoding="async" width="800" height="500">
           <div class="venue-map-overlay">
             <div class="venue-pin">
               <i class="fa-solid fa-location-dot"></i>
@@ -515,7 +528,7 @@
   <div id="wishes-modal" class="modal">
     <div class="modal-content">
       <button id="modal-close" class="modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
-      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--primary-burgundy); text-align: center; margin-bottom: 20px;">
+      <h3 class="modal-title">
         Leave Your Blessing ❤️
       </h3>
 
@@ -530,7 +543,7 @@
           <textarea id="wish-message" class="form-textarea" rows="4" placeholder="Write your heartfelt wish here..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+        <button type="submit" class="btn-primary btn-submit-full">
           POST WISH <i class="fa-solid fa-heart"></i>
         </button>
       </form>
@@ -576,11 +589,11 @@
 
         <div>
           <h4 class="footer-title">Contact</h4>
-          <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 8px;">
-            <i class="fa-solid fa-phone" style="color: var(--gold-accent); margin-right: 8px;"></i> <span id="footer-phone">+91 XXXXX XXXXX</span>
+          <p class="footer-contact-line">
+            <i class="fa-solid fa-phone"></i> <span id="footer-phone">+91 XXXXX XXXXX</span>
           </p>
-          <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem;">
-            <i class="fa-solid fa-location-dot" style="color: var(--gold-accent); margin-right: 8px;"></i> Kochi, Kerala, India
+          <p class="footer-contact-line">
+            <i class="fa-solid fa-location-dot"></i> Kochi, Kerala, India
           </p>
         </div>
       </div>
@@ -597,6 +610,9 @@
   <!-- GSAP & ScrollTrigger Animation Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
   <!-- Main JavaScript File -->
   <script src="js/script.js"></script>
