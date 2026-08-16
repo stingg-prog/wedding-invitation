@@ -1219,9 +1219,8 @@ a {
 }
 
 .rsvp-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 50px;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
@@ -1229,11 +1228,16 @@ a {
   background: linear-gradient(135deg, var(--primary-burgundy), #3b0e17);
   color: #fff;
   border-radius: 24px;
-  padding: 50px 40px;
+  padding: 58px 52px;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.rsvp-single-card {
+  width: min(100%, 820px);
+  margin: 0 auto;
 }
 
 .rsvp-card-visual::before {
@@ -1249,19 +1253,103 @@ a {
   position: relative;
   z-index: 1;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .rsvp-visual-content h3 {
   font-family: var(--font-serif);
-  font-size: 2.4rem;
-  color: var(--gold-light);
-  margin-bottom: 15px;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--bg-ivory);
+  margin-bottom: 18px;
 }
 
 .rsvp-visual-content p {
-  color: rgba(255, 255, 255, 0.8);
+  max-width: 560px;
+  color: rgba(250, 247, 242, 0.86);
   font-size: 1.05rem;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.rsvp-divider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(260px, 70%);
+  color: var(--gold-accent);
+  margin-bottom: 24px;
+}
+
+.rsvp-divider span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.75), transparent);
+}
+
+.rsvp-card-form {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rsvp-hidden-fields {
+  display: none;
+}
+
+.rsvp-card-form .rsvp-attendance-group {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.rsvp-card-form .attendance-options {
+  justify-content: center;
+  gap: 14px;
+}
+
+.rsvp-card-form .radio-card {
+  flex: 0 1 auto;
+}
+
+.rsvp-card-form .radio-label {
+  min-width: 190px;
+  padding: 11px 18px;
+  border-color: rgba(197, 160, 89, 0.65);
+  border-radius: 999px;
+  color: var(--bg-ivory);
+  background: rgba(250, 247, 242, 0.08);
+  font-size: 0.82rem;
+  letter-spacing: 0.7px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.rsvp-card-form .radio-label i {
+  margin-right: 5px;
+}
+
+.rsvp-card-form .radio-card input:checked + .radio-label {
+  background: var(--gold-accent);
+  color: var(--primary-burgundy);
+  border-color: var(--gold-accent);
+  box-shadow: 0 8px 22px rgba(197, 160, 89, 0.22);
+}
+
+.rsvp-card-form .btn-submit-full {
+  width: auto;
+  min-width: 230px;
+  padding: 13px 28px;
+  margin: 4px auto 0;
+  justify-content: center;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
 .rsvp-deadline {
@@ -1270,17 +1358,11 @@ a {
   letter-spacing: 2px;
   color: var(--gold-accent);
   text-transform: uppercase;
-
-  border-top: 1px dashed rgba(197, 160, 89, 0.4);
-  padding-top: 20px;
-}
-
-.rsvp-form-container {
-  background: var(--bg-card);
-  border-radius: 24px;
-  padding: 45px 40px;
-  box-shadow: var(--shadow-md);
-  border: 1px solid rgba(197, 160, 89, 0.2);
+  border-top: 1px dashed rgba(197, 160, 89, 0.42);
+  padding-top: 22px;
+  margin-top: 30px;
+  text-align: center;
+  width: min(560px, 100%);
 }
 
 .form-group {
@@ -1359,7 +1441,8 @@ a {
 .rsvp-success {
   display: none;
   text-align: center;
-  padding: 30px;
+  padding: 12px 0 4px;
+  color: rgba(250, 247, 242, 0.86);
 }
 
 .rsvp-success.active {
@@ -2124,34 +2207,33 @@ a {
     text-align: center;
   }
   .rsvp-grid { 
-    grid-template-columns: 1fr;
-    gap: 30px;
-    place-items: center;
+    justify-content: center;
+    align-items: center;
   }
   .rsvp-card-visual {
     text-align: center;
     width: 100%;
+    max-width: 100%;
+    padding: 42px 22px;
+    overflow: hidden;
   }
   .rsvp-visual-content {
-    padding: 30px 20px;
+    padding: 0;
     text-align: center;
   }
   .rsvp-visual-content h3 {
     font-size: 1.8rem;
+    line-height: 1.15;
     text-align: center;
   }
   .rsvp-visual-content p {
     text-align: center;
+    max-width: 100%;
   }
   .rsvp-deadline {
     text-align: center;
-  }
-  .rsvp-form-container {
-    padding: 30px 20px;
-    width: 100%;
-    max-width: 400px;
-    margin-inline: auto;
-    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 1.4px;
   }
   .form-group {
     margin-bottom: 18px;
@@ -2176,17 +2258,25 @@ a {
     flex-direction: column;
     gap: 12px;
     display: flex;
-    align-items: stretch;
+    align-items: center;
   }
   .radio-card {
-    flex: 1;
-    width: 100%;
+    flex: 0 0 auto;
+    width: auto;
   }
   .radio-label {
     padding: 10px;
     font-size: 0.8rem;
     text-align: center;
     display: block;
+  }
+  .rsvp-card-form .radio-label {
+    min-width: min(220px, 100%);
+    min-height: 44px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .btn-submit-full {
     width: 100%;
@@ -2195,6 +2285,13 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+  .rsvp-card-form .btn-submit-full {
+    width: auto;
+    min-width: min(230px, 100%);
+    min-height: 44px;
+    margin-left: auto;
+    margin-right: auto;
   }
   .rsvp-success {
     text-align: center;
@@ -2559,9 +2656,6 @@ a {
     font-size: 0.75rem;
   }
 
-  .rsvp-form-container {
-    padding: 24px 16px;
-  }
   .form-label {
     font-size: 0.8rem;
   }
@@ -2570,6 +2664,26 @@ a {
   .form-textarea {
     padding: 10px 14px;
     font-size: 0.9rem;
+  }
+
+  /* ===== RSVP (extra small screens) ===== */
+  .rsvp-card-visual {
+    padding: 36px 18px;
+  }
+  .rsvp-visual-content h3 {
+    font-size: 1.65rem;
+  }
+  .rsvp-visual-content p {
+    font-size: 0.95rem;
+  }
+  .rsvp-card-form .radio-label {
+    min-width: min(200px, 100%);
+    padding: 12px 16px;
+    font-size: 0.78rem;
+  }
+  .rsvp-card-form .btn-submit-full {
+    min-width: min(210px, 100%);
+    padding: 12px 22px;
   }
 
   .venue-info {
@@ -2637,10 +2751,6 @@ a {
 
   .event-card {
     padding: 24px;
-  }
-
-  .rsvp-form-container {
-    padding: 32px 20px;
   }
 
   .wish-card {

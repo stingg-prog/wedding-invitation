@@ -440,6 +440,14 @@ function initRSVPForm() {
     const email = emailRaw !== "" ? emailRaw : "Not provided";
     const guests = document.getElementById("rsvp-guests").value;
     const attendanceRadio = document.querySelector('input[name="attendance"]:checked');
+    if (!attendanceRadio) {
+      showToast("Please select your attendance.");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnContent;
+      }
+      return;
+    }
     const attendanceRaw = attendanceRadio ? attendanceRadio.value : "Yes";
 
     // Format Attendance Text for WhatsApp
@@ -835,46 +843,58 @@ function initSectionTransitions() {
   }
 
   // 6. RSVP REVEAL
-  const rsvpVisual = document.querySelector(".rsvp-card-visual");
-  const rsvpFormContainer = document.querySelector(".rsvp-form-container");
+  const rsvpCard = document.querySelector(".rsvp-single-card");
 
-  if (rsvpVisual) {
-    gsap.fromTo(rsvpVisual,
-      { opacity: 0, x: prefersReducedMotion ? 0 : (isMobile ? -15 : -30) },
-      {
-        opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".rsvp-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
+  if (rsvpCard) {
+    const rsvpTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".rsvp-section",
+        start: "top 85%",
+        toggleActions: "play none none reverse"
       }
-    );
-  }
+    });
 
-  if (rsvpFormContainer) {
-    gsap.fromTo(rsvpFormContainer,
-      { opacity: 0, x: prefersReducedMotion ? 0 : (isMobile ? 15 : 30) },
-      {
-        opacity: 1, x: 0, duration: 0.8, ease: "power3.out", delay: 0.15,
-        scrollTrigger: {
-          trigger: ".rsvp-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
-      }
+    // Card: opacity 0 -> 1, y 40 -> 0
+    rsvpTl.fromTo(rsvpCard,
+      { opacity: 0, y: prefersReducedMotion ? 0 : 40 },
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
     );
 
-    const formGroups = rsvpFormContainer.querySelectorAll(".form-group");
-    if (formGroups.length && !prefersReducedMotion) {
-      gsap.from(formGroups, {
-        opacity: 0, y: 15, duration: 0.5, stagger: 0.06, ease: "power2.out", delay: 0.25,
-        scrollTrigger: {
-          trigger: rsvpFormContainer,
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
-      });
+    if (!prefersReducedMotion) {
+      // "Are You Attending?" — fade + slight upward reveal
+      rsvpTl.from(".rsvp-visual-content .tagline-rsvp", {
+        opacity: 0, y: 18, duration: 0.5, ease: "power2.out"
+      }, "-=0.35");
+
+      // "WILL YOU JOIN US?" — fade + slight upward reveal
+      rsvpTl.from(".rsvp-visual-content h3", {
+        opacity: 0, y: 22, duration: 0.55, ease: "power2.out"
+      }, "-=0.3");
+
+      // Gold divider — soft fade
+      rsvpTl.from(".rsvp-visual-content .rsvp-divider", {
+        opacity: 0, duration: 0.45, ease: "power2.out"
+      }, "-=0.28");
+
+      // Description — fade + y reveal
+      rsvpTl.from(".rsvp-visual-content > p", {
+        opacity: 0, y: 16, duration: 0.5, ease: "power2.out"
+      }, "-=0.3");
+
+      // Attendance buttons — staggered fade + y reveal
+      rsvpTl.from(".rsvp-card-form .radio-card", {
+        opacity: 0, y: 16, duration: 0.45, stagger: 0.09, ease: "power2.out"
+      }, "-=0.25");
+
+      // Submit button — fade + subtle scale
+      rsvpTl.from(".rsvp-card-form .btn-submit-full", {
+        opacity: 0, scale: 0.96, duration: 0.45, ease: "power2.out"
+      }, "-=0.25");
+
+      // Deadline — fade upward
+      rsvpTl.from(".rsvp-deadline", {
+        opacity: 0, y: 14, duration: 0.5, ease: "power2.out"
+      }, "-=0.2");
     }
   }
 

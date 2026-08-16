@@ -392,72 +392,50 @@
   <section id="rsvp" class="rsvp-section">
     <div class="container">
       <div class="rsvp-grid">
-        <div class="rsvp-card-visual">
+        <div class="rsvp-card-visual rsvp-single-card">
           <div class="rsvp-visual-content">
             <span class="section-tagline tagline-rsvp">Are You Attending?</span>
             <h3>WILL YOU JOIN US?</h3>
+            <div class="rsvp-divider" aria-hidden="true">
+              <span></span>
+              <i class="fa-solid fa-heart"></i>
+              <span></span>
+            </div>
             <p>Your presence on our special day would mean the world to us. Please let us know if you can celebrate with us.</p>
-            <div class="rsvp-deadline">KINDLY RESPOND BY 5 DECEMBER 2026</div>
-          </div>
-        </div>
-
-        <div class="rsvp-form-container">
-          <form id="rsvp-form">
-            <div class="form-group">
-              <label for="rsvp-name" class="form-label">Full Name *</label>
-              <input type="text" id="rsvp-name" class="form-input" placeholder="Enter your full name" required>
-            </div>
-
-            <div class="form-group form-group-grid">
-              <div>
-                <label for="rsvp-phone" class="form-label">Phone Number *</label>
-                <input type="tel" id="rsvp-phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+            <form id="rsvp-form" class="rsvp-card-form">
+              <div class="rsvp-hidden-fields" aria-hidden="true">
+                <input type="hidden" id="rsvp-name" value="Wedding Guest">
+                <input type="hidden" id="rsvp-phone" value="Not provided">
+                <input type="hidden" id="rsvp-email" value="">
+                <input type="hidden" id="rsvp-guests" value="1">
+                <input type="hidden" id="rsvp-message" value="No personal message provided.">
               </div>
-              <div>
-                <label for="rsvp-email" class="form-label">Email Address</label>
-                <input type="email" id="rsvp-email" class="form-input" placeholder="name@example.com">
-              </div>
-            </div>
 
-            <div class="form-group">
-              <label for="rsvp-guests" class="form-label">Number of Guests</label>
-              <select id="rsvp-guests" class="form-select">
-                <option value="1">1 Person</option>
-                <option value="2">2 Persons</option>
-                <option value="3">3 Persons</option>
-                <option value="4">4 Persons</option>
-                <option value="5+">5+ Family Members</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Will You Attend? *</label>
-              <div class="attendance-options">
-                <div class="radio-card">
+              <div class="form-group rsvp-attendance-group">
+                <div class="attendance-options">
+                  <div class="radio-card">
                   <input type="radio" id="attending-yes" name="attendance" value="Yes" checked>
-                  <label for="attending-yes" class="radio-label">YES, I'LL BE THERE ❤️</label>
-                </div>
-                <div class="radio-card">
+                    <label for="attending-yes" class="radio-label">YES, I'LL BE THERE ❤️</label>
+                  </div>
+                  <div class="radio-card">
                   <input type="radio" id="attending-no" name="attendance" value="No">
-                  <label for="attending-no" class="radio-label">SORRY, CAN'T ATTEND</label>
+                    <label for="attending-no" class="radio-label">SORRY, CAN'T ATTEND</label>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="rsvp-message" class="form-label">Personal Note / Message</label>
-              <textarea id="rsvp-message" class="form-textarea" rows="3" placeholder="Leave a sweet note for the couple..."></textarea>
-            </div>
+              <button type="submit" class="btn-primary btn-submit-full">
+                SUBMIT RSVP <i class="fa-solid fa-heart"></i>
+              </button>
+            </form>
 
-            <button type="submit" class="btn-primary btn-submit-full">
-              SUBMIT RSVP <i class="fa-solid fa-heart"></i>
-            </button>
-          </form>
-
-          <div id="rsvp-success" class="rsvp-success">
-            <div class="rsvp-success-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>Thank You, <span id="rsvp-user-name">Guest</span>!</h3>
+            <div id="rsvp-success" class="rsvp-success">
+              <div class="rsvp-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h3>Thank You, <span id="rsvp-user-name">Guest</span>!</h3>
             <p>We have received your response. We can't wait to celebrate our special day with you! ❤️</p>
+            </div>
+
+            <div class="rsvp-deadline">KINDLY RESPOND BY 5 DECEMBER 2026</div>
           </div>
         </div>
       </div>
