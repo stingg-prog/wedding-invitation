@@ -54,7 +54,7 @@ function initPreloader() {
       clearInterval(interval);
       setTimeout(() => {
         preloader.classList.add("fade-out");
-        // Hero entrance is handled by initSectionTransitions()
+        // Hero entrance is handled by initHeroAnimations()
       }, 400);
     }
   }, 120);
@@ -125,14 +125,26 @@ function initPetalsCanvas() {
     petals.push(new Petal());
   }
 
+  let rafId = null;
+
   function animate() {
     ctx.clearRect(0, 0, width, height);
     petals.forEach((p) => {
       p.update();
       p.draw();
     });
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
   }
+
+  // Pause the petal canvas when the tab is hidden (battery/perf friendly)
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!rafId) {
+      animate();
+    }
+  });
 
   animate();
 }
@@ -275,12 +287,18 @@ function initNavigation() {
 
   if (hamburger && mobileNav) {
     hamburger.addEventListener("click", () => {
+      const willOpen = !mobileNav.classList.contains("open");
       mobileNav.classList.toggle("open");
+      if (willOpen) lockBodyScroll();
+      else unlockBodyScroll();
     });
 
     mobileLinks.forEach(link => {
       link.addEventListener("click", () => {
-        mobileNav.classList.remove("open");
+        if (mobileNav.classList.contains("open")) {
+          mobileNav.classList.remove("open");
+          unlockBodyScroll();
+        }
       });
     });
   }
@@ -327,6 +345,8 @@ function initGallery() {
 
   if (!galleryGrid) return;
 
+  let isFirstGalleryRender = true;
+
   function renderGallery(filter = "all") {
     galleryGrid.innerHTML = "";
     activeGalleryList = filter === "all" ? galleryData : galleryData.filter(item => item.category === filter);
@@ -345,15 +365,18 @@ function initGallery() {
       galleryGrid.appendChild(card);
     });
 
-    if (typeof gsap !== 'undefined') {
-      gsap.from(".gallery-item", {
-        scale: 0.9,
+    // Pop the newly rendered items (filter re-renders only — the initial
+    // render is handled by the ScrollTrigger reveal in initGalleryAnimations)
+    if (!isFirstGalleryRender && typeof gsap !== 'undefined') {
+      gsap.from(galleryGrid.querySelectorAll(".gallery-item"), {
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out"
+        scale: 0.96,
+        duration: 0.5,
+        stagger: 0.06,
+        ease: "power3.out"
       });
     }
+    isFirstGalleryRender = false;
   }
 
   filterBtns.forEach(btn => {
@@ -379,17 +402,25 @@ function initLightbox() {
 
   if (!lightbox) return;
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof gsap !== 'undefined') lightbox.style.transition = "none";
+
   window.openLightbox = function(index) {
     if (!activeGalleryList || activeGalleryList.length === 0) return;
     currentLightboxIdx = (index + activeGalleryList.length) % activeGalleryList.length;
     const item = activeGalleryList[currentLightboxIdx];
     lightboxImg.src = item.src;
     lightboxCaption.innerText = `${item.title} — ${item.desc}`;
-    lightbox.classList.add("active");
+    if (!lightbox.classList.contains("active")) {
+      lightbox.classList.add("active");
+      lockBodyScroll();
+    }
+    animateLightboxOpen(lightbox, lightboxImg, reducedMotion);
   };
 
   function closeLightbox() {
-    lightbox.classList.remove("active");
+    if (!lightbox.classList.contains("active")) return;
+    animateLightboxClose(lightbox, lightboxImg);
   }
 
   closeBtn.addEventListener("click", closeLightbox);
@@ -541,6 +572,8 @@ function initWishesModal() {
 
   if (!wishesGrid) return;
 
+  let isFirstWishesRender = true;
+
   function loadWishes() {
     const saved = JSON.parse(localStorage.getItem("wedding_wishes") || "[]");
     const allWishes = [...defaultWishes, ...saved];
@@ -555,13 +588,35 @@ function initWishesModal() {
       `;
       wishesGrid.appendChild(card);
     });
+
+    // Pop the newly added cards (initial render is covered by ScrollTrigger)
+    if (!isFirstWishesRender && typeof gsap !== 'undefined') {
+      gsap.from(wishesGrid.querySelectorAll(".wish-card"), {
+        opacity: 0,
+        y: 18,
+        scale: 0.97,
+        duration: 0.5,
+        stagger: 0.06,
+        ease: "power2.out"
+      });
+    }
+    isFirstWishesRender = false;
   }
 
   loadWishes();
 
   if (openBtn && modal) {
-    openBtn.addEventListener("click", () => modal.classList.add("active"));
-    closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+    const modalContent = modal.querySelector(".modal-content");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof gsap !== 'undefined') modal.style.transition = "none";
+    openBtn.addEventListener("click", () => {
+      modal.classList.add("active");
+      lockBodyScroll();
+      animateModalOpen(modal, modalContent, reducedMotion);
+    });
+    closeBtn.addEventListener("click", () => {
+      animateModalClose(modal, modalContent);
+    });
   }
 
   if (form) {
@@ -577,7 +632,7 @@ function initWishesModal() {
 
       loadWishes();
       form.reset();
-      modal.classList.remove("active");
+      animateModalClose(modal, modal.querySelector(".modal-content"));
       showToast("Thank you for your warm wish! ❤️");
     });
   }
@@ -643,206 +698,486 @@ function initGSAPAnimations() {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Timeline Progress Line Drawing
-  const timelineProgress = document.getElementById("timeline-progress");
-  if (timelineProgress) {
-    gsap.to(timelineProgress, {
-      height: "100%",
+  initHeroAnimations();
+  initCountdownAnimations();
+  initStoryAnimations();
+  initTimelineAnimations();
+  initEventAnimations();
+  initGalleryAnimations();
+  initRSVPAnimations();
+  initVenueAnimations();
+  initWishesAnimations();
+  initFooterAnimations();
+  initParallaxEffects();
+}
+
+/* Clears GSAP inline transforms so CSS :hover transforms work again
+   (run in onComplete/onReverseComplete of tweens that animate transformed elements) */
+function clearHoverTransforms(targets) {
+  gsap.utils.toArray(targets).forEach(el => gsap.set(el, { clearProps: "transform" }));
+}
+
+/* ==========================================================================
+   10a. HERO — CINEMATIC ENTRANCE & SCROLL EXIT
+   ========================================================================== */
+function initHeroAnimations() {
+  const hero = document.querySelector(".hero");
+  const heroContent = document.querySelector(".hero-content");
+  const heroImgFrame = document.querySelector(".hero-img-frame");
+  if (!hero || !heroContent || !heroImgFrame) return;
+
+  const mm = gsap.matchMedia();
+
+  // Reduced motion: simple opacity fade only
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    const heroTl = gsap.timeline({ delay: 0.2 });
+    heroTl.from(heroContent, { opacity: 0, duration: 0.8, ease: "power2.out" }, 0);
+    heroTl.from(heroImgFrame, { opacity: 0, duration: 1, ease: "power2.out" }, 0.1);
+    return () => {};
+  });
+
+  // Normal motion: word-by-word title, staged entrance, parallax scroll exit
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+    // Split the couple names into words for an elegant staggered reveal
+    const heroTitle = heroContent.querySelector(".hero-title");
+    const titleWords = [];
+    if (heroTitle && !heroTitle.querySelector(".hero-word")) {
+      Array.from(heroTitle.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          node.textContent.replace(/\s+/g, " ").trim().split(" ").forEach((word) => {
+            if (!word) return;
+            const span = document.createElement("span");
+            span.className = "hero-word";
+            span.style.display = "inline-block";
+            span.textContent = word;
+            heroTitle.insertBefore(span, node);
+            titleWords.push(span);
+          });
+          if (node.textContent.trim()) node.remove();
+        } else {
+          titleWords.push(node);
+        }
+      });
+    }
+
+    const heroSubtext = heroContent.querySelector(".hero-subtext");
+    const heroTag = heroContent.querySelector(".hero-tag");
+    const heroMessage = heroContent.querySelector(".hero-message");
+    const heroDetails = heroContent.querySelectorAll(".hero-detail-item");
+    const heroButtons = heroContent.querySelectorAll(".hero-actions .btn-primary, .hero-actions .btn-outline");
+    const detailIcons = heroContent.querySelectorAll(".hero-detail-icon");
+
+    // Entrance timeline (plays right after the preloader)
+    const heroTl = gsap.timeline({ delay: 0.2 });
+    if (heroSubtext) heroTl.from(heroSubtext, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
+    if (titleWords.length) heroTl.from(titleWords, { y: 35, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.15);
+    if (heroTag) heroTl.from(heroTag, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.35);
+    if (heroMessage) heroTl.from(heroMessage, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.45);
+    if (heroDetails.length) heroTl.from(heroDetails, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.55);
+    if (heroButtons.length) heroTl.from(heroButtons, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.75);
+
+    // Couple image: cinematic settle
+    gsap.fromTo(heroImgFrame,
+      { scale: 1.05, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
+    );
+
+    // Decorative icons: gentle perpetual floating
+    if (detailIcons.length) {
+      gsap.to(detailIcons, {
+        y: -4,
+        duration: 2.6,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        stagger: 0.3
+      });
+    }
+
+    // Scroll exit: subtle parallax + soft fade while the hero leaves the viewport
+    gsap.to(heroContent, {
+      yPercent: isMobile ? -4 : -8,
+      opacity: isMobile ? 0.5 : 0.35,
+      ease: "none",
       scrollTrigger: {
-        trigger: ".timeline",
-        start: "top 70%",
-        end: "bottom 70%",
+        trigger: hero,
+        start: "top top",
+        end: "bottom top",
         scrub: true
       }
     });
-  }
-
-  // Fade Up Animation for Section Titles
-  gsap.utils.toArray(".section-title").forEach(el => {
-    gsap.from(el, {
-      y: 35,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out",
+    gsap.to(heroImgFrame, {
+      yPercent: isMobile ? 4 : 8,
+      ease: "none",
       scrollTrigger: {
-        trigger: el,
-        start: "top 88%",
-        toggleActions: "play none none reverse"
+        trigger: hero,
+        start: "top top",
+        end: "bottom top",
+        scrub: true
       }
     });
-  });
 
-  // Initialize Non-Blocking Cinematic Section Reveals & Parallax
-  initSectionTransitions();
-  initMouseParallax();
+    return () => {};
+  });
 }
 
-function initSectionTransitions() {
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+/* ==========================================================================
+   10b. COUNTDOWN — SOFT REVEAL + SUBTLE SCALE
+   ========================================================================== */
+function initCountdownAnimations() {
+  const section = document.querySelector(".countdown-section");
+  const grid = document.querySelector(".countdown-grid");
+  if (!section || !grid) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.innerWidth <= 768;
 
-  // 1. HERO REVEAL (Triggered after preloader or on load)
-  const heroContent = document.querySelector(".hero-content");
-  const heroImgFrame = document.querySelector(".hero-img-frame");
-
-  if (heroContent && !prefersReducedMotion) {
-    const heroSubtext = heroContent.querySelector(".hero-subtext");
-    const heroTitle = heroContent.querySelector(".hero-title");
-    const heroTag = heroContent.querySelector(".hero-tag");
-    const heroMessage = heroContent.querySelector(".hero-message");
-    const heroDetails = heroContent.querySelectorAll(".hero-detail-item");
-    const heroActions = heroContent.querySelector(".hero-actions");
-
-    const heroTl = gsap.timeline({ delay: 0.2 });
-
-    if (heroSubtext) heroTl.from(heroSubtext, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
-    if (heroTitle) heroTl.from(heroTitle, { y: 30, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.15);
-    if (heroTag) heroTl.from(heroTag, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3);
-    if (heroMessage) heroTl.from(heroMessage, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.4);
-    if (heroDetails.length) heroTl.from(heroDetails, { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, 0.5);
-    if (heroActions) heroTl.from(heroActions, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.75);
-  }
-
-  if (heroImgFrame && !prefersReducedMotion) {
-    gsap.fromTo(heroImgFrame,
-      { scale: 1.05, opacity: 0 },
-      { scale: 1.0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
-    );
-  }
-
-  // 2. COUNTDOWN REVEAL
-  const countdownGrid = document.querySelector(".countdown-grid");
-  if (countdownGrid) {
-    gsap.fromTo(countdownGrid,
-      {
-        opacity: 0,
-        y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35),
-        scale: prefersReducedMotion ? 1 : 0.97
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".countdown-section",
-          start: "top 88%",
-          toggleActions: "play none none reverse"
-        }
+  gsap.fromTo(grid,
+    {
+      opacity: 0,
+      y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35),
+      scale: prefersReducedMotion ? 1 : 0.97
+    },
+    {
+      opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
+      onComplete: () => clearHoverTransforms(grid),
+      onReverseComplete: () => clearHoverTransforms(grid),
+      scrollTrigger: {
+        trigger: section,
+        start: "top 88%",
+        toggleActions: "play none none reverse"
       }
-    );
-  }
+    }
+  );
 
-  // 3. OUR STORY REVEAL
-  const storyImgBox = document.querySelector(".story-img-box");
-  const storyContent = document.querySelector(".story-content");
-  const timelineCards = document.querySelectorAll(".timeline-card");
+  if (prefersReducedMotion) return;
 
-  if (storyImgBox) {
-    gsap.fromTo(storyImgBox,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.97 },
-      {
-        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".story-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
+  // Countdown numbers: soft scale settle
+  const numbers = grid.querySelectorAll(".countdown-number");
+  if (numbers.length) {
+    gsap.from(numbers, {
+      scale: 1.1,
+      duration: 0.9,
+      ease: "power3.out",
+      stagger: 0.08,
+      scrollTrigger: {
+        trigger: section,
+        start: "top 88%",
+        toggleActions: "play none none reverse"
       }
-    );
-  }
-
-  if (storyContent) {
-    gsap.fromTo(storyContent,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35) },
-      {
-        opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.15,
-        scrollTrigger: {
-          trigger: ".story-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
-  }
-
-  if (timelineCards.length > 0 && !prefersReducedMotion) {
-    timelineCards.forEach(card => {
-      gsap.fromTo(card,
-        { opacity: 0, y: 30, scale: 0.97 },
-        {
-          opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
     });
   }
 
-  // 4. WEDDING EVENTS REVEAL (Left, Center, Right Entry)
-  const eventCards = document.querySelectorAll(".event-card");
-  if (eventCards.length >= 3 && !prefersReducedMotion) {
-    // Left card
-    gsap.fromTo(eventCards[0],
-      { opacity: 0, x: isMobile ? 0 : -30, y: isMobile ? 20 : 0 },
+  // Countdown labels: staggered upward reveal
+  const labels = grid.querySelectorAll(".countdown-label");
+  if (labels.length) {
+    gsap.from(labels, {
+      y: 16,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.08,
+      delay: 0.2,
+      scrollTrigger: {
+        trigger: section,
+        start: "top 88%",
+        toggleActions: "play none none reverse"
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   10c. OUR STORY — CINEMATIC CLIP-PATH REVEALS
+   ========================================================================== */
+function initStoryAnimations() {
+  const section = document.querySelector(".story-section");
+  if (!section) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const title = section.querySelector(".section-title");
+  const desc = section.querySelector(".section-desc");
+  const imgBox = section.querySelector(".story-img-box");
+  const img = section.querySelector(".story-img-box img");
+  const badge = section.querySelector(".story-img-badge");
+  const content = section.querySelector(".story-content");
+
+  if (title) {
+    gsap.fromTo(title,
+      { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
       {
-        opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".events-section",
-          start: "top 82%",
-          toggleActions: "play none none reverse"
-        }
+        opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: title, start: "top 90%", toggleActions: "play none none reverse" }
       }
     );
-    // Center card
-    gsap.fromTo(eventCards[1],
-      { opacity: 0, scale: 0.95, y: 25 },
+  }
+
+  if (desc) {
+    gsap.from(desc, {
+      y: prefersReducedMotion ? 0 : 20,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.1,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+
+  if (imgBox) {
+    gsap.fromTo(imgBox,
       {
-        opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.1,
-        scrollTrigger: {
-          trigger: ".events-section",
-          start: "top 82%",
-          toggleActions: "play none none reverse"
-        }
+        opacity: 0,
+        y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35),
+        scale: prefersReducedMotion ? 1 : 0.97,
+        clipPath: prefersReducedMotion ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)"
+      },
+      {
+        opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
       }
     );
-    // Right card
-    gsap.fromTo(eventCards[2],
-      { opacity: 0, x: isMobile ? 0 : 30, y: isMobile ? 20 : 0 },
+  }
+
+  if (img && !prefersReducedMotion) {
+    gsap.fromTo(img,
+      { scale: 1.05 },
       {
-        opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out", delay: 0.2,
+        scale: 1, duration: 1.2, ease: "power3.out", delay: 0.25,
+        scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+      }
+    );
+  }
+
+  if (badge && !prefersReducedMotion) {
+    gsap.from(badge, {
+      y: 24,
+      opacity: 0,
+      rotate: -4,
+      duration: 0.7,
+      ease: "back.out(1.6)",
+      delay: 0.5,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+
+  if (content) {
+    gsap.from(content, {
+      y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35),
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      delay: 0.15,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+}
+
+/* ==========================================================================
+   10d. TIMELINE — DRAWING LINE + PER-CARD REVEALS
+   ========================================================================== */
+function initTimelineAnimations() {
+  const timeline = document.querySelector(".timeline");
+  const progress = document.getElementById("timeline-progress");
+  if (!timeline || !progress) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = timeline.querySelectorAll(".timeline-card");
+
+  if (!prefersReducedMotion) {
+    // Line draws top-to-bottom as you scroll
+    gsap.fromTo(progress,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: "none",
         scrollTrigger: {
-          trigger: ".events-section",
-          start: "top 82%",
-          toggleActions: "play none none reverse"
+          trigger: ".timeline",
+          start: "top 70%",
+          end: "bottom 70%",
+          scrub: true
         }
       }
     );
   }
 
-  // 5. GALLERY REVEAL
-  const galleryGrid = document.getElementById("gallery-grid");
-  if (galleryGrid) {
-    gsap.fromTo(galleryGrid,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    const num = card.querySelector(".timeline-num");
+    const date = card.querySelector(".timeline-date");
+    const h4 = card.querySelector("h4");
+    const p = card.querySelector("p");
+    const dot = card.querySelector(".timeline-dot");
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: card,
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    });
+
+    tl.fromTo(card,
+      { opacity: 0, y: prefersReducedMotion ? 0 : 30, scale: prefersReducedMotion ? 1 : 0.97 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".gallery-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
+        opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out",
+        onComplete: () => clearHoverTransforms(card),
+        onReverseComplete: () => clearHoverTransforms(card)
       }
     );
+
+    if (prefersReducedMotion) return;
+
+    if (dot) tl.from(dot, { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, "-=0.45");
+    if (num) tl.from(num, { y: 18, opacity: 0, duration: 0.5, ease: "power2.out" }, "-=0.35");
+    if (date) tl.from(date, { y: 14, opacity: 0, duration: 0.5, ease: "power2.out" }, "-=0.3");
+    if (h4) tl.from(h4, { y: 25, opacity: 0, duration: 0.5, ease: "power2.out" }, "-=0.3");
+    if (p) tl.from(p, { y: 16, opacity: 0, duration: 0.5, ease: "power2.out" }, "-=0.25");
+  });
+}
+
+/* ==========================================================================
+   10e. WEDDING EVENTS — STAGED LEFT / CENTER / RIGHT ENTRY
+   ========================================================================== */
+function initEventAnimations() {
+  const section = document.querySelector(".events-section");
+  const cards = document.querySelectorAll(".event-card");
+  if (!section || !cards.length) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const title = section.querySelector(".section-title");
+  const desc = section.querySelector(".section-desc");
+  const tagline = section.querySelector(".section-tagline");
+
+  if (title) {
+    gsap.from(title, {
+      y: prefersReducedMotion ? 0 : 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (desc) {
+    gsap.from(desc, {
+      y: prefersReducedMotion ? 0 : 18,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.1,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (tagline) {
+    gsap.from(tagline, {
+      y: prefersReducedMotion ? 0 : 14,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power2.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
   }
 
-  // 6. RSVP REVEAL
+  if (prefersReducedMotion) return;
+
+  const animations = [
+    { el: cards[0], from: { x: isMobile ? 0 : -40, y: isMobile ? 24 : 0 } },
+    { el: cards[1], from: { y: 32, scale: 0.95 } },
+    { el: cards[2], from: { x: isMobile ? 0 : 40, y: isMobile ? 24 : 0 } }
+  ];
+
+  animations.forEach((anim, i) => {
+    gsap.fromTo(anim.el,
+      { opacity: 0, ...anim.from },
+      {
+        opacity: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.out", delay: i * 0.12,
+        onComplete: () => clearHoverTransforms(anim.el),
+        onReverseComplete: () => clearHoverTransforms(anim.el),
+        scrollTrigger: { trigger: section, start: "top 82%", toggleActions: "play none none reverse" }
+      }
+    );
+  });
+}
+
+/* ==========================================================================
+   10f. GALLERY — GRID REVEAL + FILTER RE-RENDER POP
+   ========================================================================== */
+function initGalleryAnimations() {
+  const section = document.querySelector(".gallery-section");
+  const grid = document.getElementById("gallery-grid");
+  if (!section || !grid) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const title = section.querySelector(".section-title");
+  const desc = section.querySelector(".section-desc");
+  const filters = section.querySelectorAll(".gallery-filter-btn");
+  const items = grid.querySelectorAll(".gallery-item");
+
+  if (title) {
+    gsap.from(title, {
+      y: prefersReducedMotion ? 0 : 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (desc) {
+    gsap.from(desc, {
+      y: prefersReducedMotion ? 0 : 18,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.1,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (filters.length) {
+    gsap.from(filters, {
+      y: prefersReducedMotion ? 0 : 14,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.06,
+      ease: "power2.out",
+      delay: 0.15,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+
+  if (prefersReducedMotion || !items.length) return;
+
+  gsap.fromTo(items,
+    {
+      opacity: 0,
+      scale: 1.04,
+      clipPath: "inset(6% 6% 6% 6% round 12px)"
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      clipPath: "inset(0% 0% 0% 0% round 12px)",
+      duration: 0.7,
+      stagger: 0.08,
+      ease: "power3.out",
+      scrollTrigger: { trigger: grid, start: "top 85%", toggleActions: "play none none reverse" }
+    }
+  );
+}
+
+/* ==========================================================================
+   10g. RSVP — SUBTLE CARD REVEAL (implementation untouched)
+   ========================================================================== */
+function initRSVPAnimations() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const rsvpCard = document.querySelector(".rsvp-single-card");
 
   if (rsvpCard) {
@@ -897,54 +1232,266 @@ function initSectionTransitions() {
       }, "-=0.2");
     }
   }
+}
 
-  // 7. VENUE REVEAL
-  const venueCard = document.querySelector(".venue-card");
-  if (venueCard) {
-    gsap.fromTo(venueCard,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
+/* ==========================================================================
+   10h. VENUE — REVEAL + PARALLAX IMAGE
+   ========================================================================== */
+function initVenueAnimations() {
+  const section = document.querySelector(".venue-section");
+  const card = document.querySelector(".venue-card");
+  if (!section || !card) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const title = section.querySelector(".section-title");
+  const desc = section.querySelector(".section-desc");
+  const venueImg = card.querySelector(".venue-img-box img");
+  const map = card.querySelector(".venue-map");
+
+  if (title) {
+    gsap.from(title, {
+      y: prefersReducedMotion ? 0 : 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (desc) {
+    gsap.from(desc, {
+      y: prefersReducedMotion ? 0 : 18,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.1,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+
+  gsap.fromTo(card,
+    {
+      opacity: 0,
+      y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35),
+      scale: prefersReducedMotion ? 1 : 0.98
+    },
+    {
+      opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    }
+  );
+
+  if (prefersReducedMotion) return;
+
+  if (venueImg) {
+    gsap.fromTo(venueImg,
+      { scale: 1.06, yPercent: -4 },
       {
-        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
+        scale: 1, yPercent: 0, ease: "none",
         scrollTrigger: {
-          trigger: ".venue-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
+          trigger: card,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
         }
       }
     );
   }
 
-  // 8. WISHES REVEAL
-  const wishesGrid = document.getElementById("wishes-grid");
-  if (wishesGrid) {
-    gsap.fromTo(wishesGrid,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 20 : 35), scale: prefersReducedMotion ? 1 : 0.98 },
-      {
-        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".wishes-section",
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
+  if (map) {
+    gsap.from(map, {
+      opacity: 0,
+      scale: 0.95,
+      duration: 0.7,
+      ease: "power3.out",
+      delay: 0.25,
+      scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none reverse" }
+    });
+  }
+}
+
+/* ==========================================================================
+   10i. WISHES — GRID REVEAL + RE-RENDER POP
+   ========================================================================== */
+function initWishesAnimations() {
+  const section = document.querySelector(".wishes-section");
+  const grid = document.getElementById("wishes-grid");
+  if (!section || !grid) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const title = section.querySelector(".section-title");
+  const desc = section.querySelector(".section-desc");
+  const action = section.querySelector(".wishes-action");
+  const cards = grid.querySelectorAll(".wish-card");
+
+  if (title) {
+    gsap.from(title, {
+      y: prefersReducedMotion ? 0 : 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (desc) {
+    gsap.from(desc, {
+      y: prefersReducedMotion ? 0 : 18,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      delay: 0.1,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
+  }
+  if (action) {
+    gsap.from(action, {
+      y: prefersReducedMotion ? 0 : 20,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power3.out",
+      delay: 0.15,
+      scrollTrigger: { trigger: section, start: "top 85%", toggleActions: "play none none reverse" }
+    });
   }
 
-  // 9. FOOTER REVEAL
+  if (prefersReducedMotion || !cards.length) return;
+
+  gsap.fromTo(cards,
+    {
+      opacity: 0,
+      y: 26,
+      scale: 0.97
+    },
+    {
+      opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.07, ease: "power3.out",
+      onComplete: () => clearHoverTransforms(cards),
+      onReverseComplete: () => clearHoverTransforms(cards),
+      scrollTrigger: { trigger: grid, start: "top 85%", toggleActions: "play none none reverse" }
+    }
+  );
+}
+
+/* ==========================================================================
+   10j. FOOTER — SOFT REVEAL
+   ========================================================================== */
+function initFooterAnimations() {
   const footer = document.querySelector(".footer");
-  if (footer) {
-    gsap.fromTo(footer,
-      { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 15 : 25) },
-      {
-        opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: {
-          trigger: footer,
-          start: "top 95%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
+  if (!footer) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const brand = footer.querySelector(".footer-brand");
+  const links = footer.querySelectorAll(".footer-links li");
+  const socials = footer.querySelectorAll(".social-icon");
+  const contactLines = footer.querySelectorAll(".footer-contact-line");
+  const copyright = footer.querySelector(".footer-bottom p");
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: footer,
+      start: "top 95%",
+      toggleActions: "play none none reverse"
+    }
+  });
+
+  if (brand) tl.from(brand, { opacity: 0, y: prefersReducedMotion ? 0 : (isMobile ? 15 : 25), duration: 0.7, ease: "power3.out" }, 0);
+  if (links.length) tl.from(links, { opacity: 0, y: prefersReducedMotion ? 0 : 14, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 0.15);
+  if (socials.length) tl.from(socials, { opacity: 0, scale: prefersReducedMotion ? 1 : 0.85, duration: 0.5, stagger: 0.06, ease: "back.out(1.8)" }, 0.25);
+  if (contactLines.length) tl.from(contactLines, { opacity: 0, y: prefersReducedMotion ? 0 : 12, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 0.3);
+  if (copyright) tl.from(copyright, { opacity: 0, y: prefersReducedMotion ? 0 : 10, duration: 0.5, ease: "power2.out" }, 0.4);
+}
+
+  /* ==========================================================================
+   SCROLL-LOCK HELPERS (temporary, only for lightbox / modal / mobile menu)
+   ========================================================================== */
+let bodyLockCount = 0;
+
+function lockBodyScroll() {
+  bodyLockCount++;
+  document.body.style.overflow = "hidden";
+  if (lenisInstance) lenisInstance.stop();
+}
+
+function unlockBodyScroll() {
+  bodyLockCount = Math.max(0, bodyLockCount - 1);
+  if (bodyLockCount === 0) {
+    document.body.style.overflow = "";
+    if (lenisInstance) lenisInstance.start();
   }
+}
+
+/* GSAP open/close for overlays (lightbox + wishes modal) */
+function animateLightboxOpen(lightboxEl, contentEl, reducedMotion) {
+  if (reducedMotion || typeof gsap === 'undefined') return;
+  gsap.fromTo(contentEl,
+    { opacity: 0, scale: 0.94 },
+    { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }
+  );
+}
+
+function animateLightboxClose(lightboxEl, contentEl) {
+  if (typeof gsap === 'undefined') return;
+  const closeTl = gsap.timeline({
+    onComplete: () => {
+      lightboxEl.classList.remove("active");
+      unlockBodyScroll();
+      gsap.set(contentEl, { clearProps: "opacity,transform" });
+    }
+  });
+  closeTl.to(contentEl, { opacity: 0, scale: 0.94, duration: 0.22, ease: "power2.in" });
+}
+
+function animateModalOpen(modalEl, contentEl, reducedMotion) {
+  if (reducedMotion || typeof gsap === 'undefined') return;
+  gsap.fromTo(contentEl,
+    { opacity: 0, y: 24, scale: 0.96 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" }
+  );
+}
+
+function animateModalClose(modalEl, contentEl) {
+  if (typeof gsap === 'undefined') {
+    modalEl.classList.remove("active");
+    unlockBodyScroll();
+    return;
+  }
+  const closeTl = gsap.timeline({
+    onComplete: () => {
+      modalEl.classList.remove("active");
+      unlockBodyScroll();
+      gsap.set(contentEl, { clearProps: "opacity,transform" });
+    }
+  });
+  closeTl.to(contentEl, { opacity: 0, y: 18, scale: 0.96, duration: 0.22, ease: "power2.in" });
+}
+
+/* ==========================================================================
+   PARALLAX EFFECTS (story badge float + hero mouse parallax)
+   ========================================================================== */
+function initParallaxEffects() {
+  const mm = gsap.matchMedia();
+
+  // Story badge drifts upward as the story scrolls past (desktop only)
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 769px)", () => {
+    const badge = document.querySelector(".story-img-badge");
+    if (!badge) return;
+    gsap.to(badge, {
+      y: -10,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".story-section",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+    return () => {};
+  });
+
+  initMouseParallax();
 }
 
 /* Mouse Parallax for Desktop Hero (Subtle 5-8px Max Movement) */

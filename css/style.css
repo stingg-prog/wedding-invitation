@@ -844,10 +844,10 @@ a {
   top: 0;
   left: 50%;
   width: 2px;
-  height: 0%;
+  height: 100%;
   background: var(--gold-accent);
   transform: translateX(-50%);
-  transition: height 0.1s linear;
+  transform-origin: top center;
 }
 
 .timeline-item {
@@ -969,7 +969,7 @@ a {
 }
 
 .event-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-5px) scale(1.02);
   box-shadow: var(--shadow-md);
 }
 
@@ -1118,7 +1118,7 @@ a {
 }
 
 .gallery-item:hover img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .gallery-item:hover .gallery-overlay {
@@ -1529,12 +1529,12 @@ a {
 .venue-pin i {
   font-size: 3rem;
   color: var(--gold-accent);
-  animation: bouncePin 1.8s infinite;
+  animation: pulsePin 2.2s ease-in-out infinite;
 }
 
-@keyframes bouncePin {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+@keyframes pulsePin {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
 
 /* ==========================================================================
