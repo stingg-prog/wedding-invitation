@@ -770,17 +770,31 @@ function initHeroAnimations() {
     const detailIcons = heroContent.querySelectorAll(".hero-detail-icon");
 
     // Entrance timeline (plays right after the preloader)
-    const heroTl = gsap.timeline({ delay: 0.2 });
-    if (heroSubtext) heroTl.from(heroSubtext, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
-    if (titleWords.length) heroTl.from(titleWords, { y: 35, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.15);
-    if (heroTag) heroTl.from(heroTag, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.35);
-    if (heroMessage) heroTl.from(heroMessage, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.45);
-    if (heroDetails.length) heroTl.from(heroDetails, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.55);
-    if (heroButtons.length) heroTl.from(heroButtons, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.75);
+    let heroTl;
 
-    // Couple image: cinematic settle
+    if (isMobile) {
+      // Mobile cinematic order: eyebrow tag → couple names → date/venue → CTAs → scroll cue
+      heroTl = gsap.timeline({ delay: 0.2 });
+      if (heroTag) heroTl.from(heroTag, { y: 22, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
+      if (titleWords.length) heroTl.from(titleWords, { y: 35, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.15);
+      if (heroDetails.length) heroTl.from(heroDetails, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.45);
+      if (heroButtons.length) heroTl.from(heroButtons, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.65);
+      const scrollHint = hero.querySelector(".hero-scroll-hint");
+      if (scrollHint) heroTl.from(scrollHint, { opacity: 0, duration: 0.9, ease: "power2.out" }, 0.85);
+    } else {
+      heroTl = gsap.timeline({ delay: 0.2 });
+      if (heroSubtext) heroTl.from(heroSubtext, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
+      if (titleWords.length) heroTl.from(titleWords, { y: 35, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.15);
+      if (heroTag) heroTl.from(heroTag, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.35);
+      if (heroMessage) heroTl.from(heroMessage, { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.45);
+      if (heroDetails.length) heroTl.from(heroDetails, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.55);
+      if (heroButtons.length) heroTl.from(heroButtons, { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 0.75);
+    }
+
+    // Couple image: cinematic settle (mobile starts slightly closer to 1
+    // so the crop is never excessive while the entrance plays)
     gsap.fromTo(heroImgFrame,
-      { scale: 1.05, opacity: 0 },
+      { scale: isMobile ? 1.03 : 1.05, opacity: 0 },
       { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
     );
 
@@ -808,16 +822,37 @@ function initHeroAnimations() {
         scrub: true
       }
     });
-    gsap.to(heroImgFrame, {
-      yPercent: isMobile ? 4 : 8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: true
+
+    if (isMobile) {
+      // Mobile: gentle zoom on the photograph itself (scale keeps it edge-to-edge)
+      const heroImg = heroImgFrame.querySelector("img");
+      if (heroImg) {
+        gsap.fromTo(heroImg,
+          { scale: 1 },
+          {
+            scale: 1.05,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true
+            }
+          }
+        );
       }
-    });
+    } else {
+      gsap.to(heroImgFrame, {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    }
 
     return () => {};
   });
